@@ -1,7 +1,8 @@
 # Shekhinah promo video
 
-A 33-second animated promo (1920×1080, 30 fps) built from the pages of
-Beinecke MS 408: a field of the manuscript's plants, its bathing pools, the
+A 36-second animated promo (1920×1080, 30 fps) built from the pages of
+Beinecke MS 408: a plant page on which the title "The Voynich Manuscript" is
+written, a field of the manuscript's plants, its bathing pools, the
 rose of the Rosettes foldout, and a sky of its zodiac figures, ending on the
 title "Shekhinah: The Divine Feminine". The pictures are the manuscript's
 own, cut into layers and moved like paper cut-outs with
@@ -40,9 +41,9 @@ changes. `build_baths.py --check` also writes sheets to `out/baths/` that show
 which piece each figure is cut as, the page with the figures taken away, and
 each retouch before and after.
 
-The title needs no scans. `scripts/build_title.py` writes out its letters and
-the way the pen goes through each, into `src/title.manifest.json`, which is in
-the repository. Run it again only when the font or the words of the title
+The two titles need no scans. `scripts/build_title.py` writes out their letters
+and the way the pen goes through each, into `src/title.manifest.json`, which is
+in the repository. Run it again only when the font or the words of a title
 change. It needs the font's own tools ([font/README.md](font/README.md)) and
 `uharfbuzz`.
 
@@ -85,24 +86,24 @@ used, and where, is listed at the top of `scripts/mix_film.py`.
 | `storyboard.md` | The shots, their timings and source pages |
 | `src/timing.ts` | Frame size, frame rate and scene boundaries |
 | `src/Composition.tsx` | The film: the scenes in order, and the dissolve from the rose into the sky |
-| `src/Garden.tsx` | The opening page and the field of plants |
+| `src/Garden.tsx` | The opening page with its title, and the field of plants |
 | `src/Baths.tsx` | The four bath shots, and the fades between them |
 | `src/Sky.tsx` | The rise from the pipes page into the sky, the sky and the title |
-| `src/Handwriting.tsx` | The title's lettering, written on the page stroke by stroke |
+| `src/Handwriting.tsx` | The lettering of both titles, written on the page stroke by stroke |
 | `src/Shutter.tsx` | The slight smear a travelling camera leaves on the picture |
 | `src/*.manifest.json` | Size and place of each layer, written by the scripts |
 | `scripts/fetch_sources.py` | Downloads the full-size scans from Yale into `assets/source/` |
 | `scripts/cut_garden.py` | Cuts the garden's plants out of their pages into `public/layers/garden/` |
-| `scripts/make_plate.py` | Makes the bare vellum, the opening page and the green wash of the garden's ground into `public/layers/plate/` |
+| `scripts/make_plate.py` | Makes the bare vellum, the opening page with its writing and without, and the green wash of the garden's ground into `public/layers/plate/` |
 | `scripts/build_baths.py` | Retouches the bath pages, cuts out each bather and the star of the rose, and makes the rippling water of each shot into `public/layers/baths/` |
 | `scripts/build_sky.py` | Makes the star chart with the vellum below it, the ink of the pipes page and the round pieces into `public/layers/sky/` |
-| `scripts/build_title.py` | Sets the title in the font and writes out each letter's outline and the way the pen went through it |
+| `scripts/build_title.py` | Sets the titles in the font and writes out each letter's outline and the way the pen went through it |
 | `scripts/mix_film.py` | Puts the music, and the laughter if asked, on the rendered picture and writes the film |
 | `scripts/bath_look_test.py` | Test frames of the pool with the figures made modest |
 | `scripts/sky_look_test.py` | Test frames of the sky in night blue and on bare vellum, and of the title in candidate fonts |
 | `scripts/audio-prompts.md` | The prompts used for generated sound, and which takes the film uses |
-| `font/` | Voynich English, the font the title is lettered in: its pen paths, the script that builds it and a specimen ([about the font](font/README.md)) |
-| `public/fonts/` | The same font as a web font. The film does not load it: it writes the title from the font's outlines and pen paths |
+| `font/` | Voynich English, the font the titles are lettered in: its pen paths, the script that builds it and a specimen ([about the font](font/README.md)) |
+| `public/fonts/` | The same font as a web font. The film does not load it: it writes the titles from the font's outlines and pen paths |
 
 ## What is not in the repository
 
@@ -154,7 +155,10 @@ page and re-made as a texture that joins at its edges: it keeps how strong
 the paint's ripples are and loses where they fall. Each plant has a soft
 shade on that ground at its foot. The bare vellum behind the field is made
 from the colour and grain of f9v. On that page, which opens the film, the
-place the plant lifts from is filled with bare vellum made the same way.
+place the plant lifts from is filled with bare vellum made the same way. The
+page's own writing fades to make room for the film's title: the strokes are
+found by how much darker they are than the page round them, and filled from the
+vellum close by. The stains, the hole and the fold are left as they are.
 
 The sky is the star chart of f68r. Its sun and moon are lifted out and the
 places they leave are filled with bare vellum, so that they can be laid back
@@ -163,12 +167,13 @@ The twelve zodiac medallions are cut out as discs and laid in a ring round
 them, which turns. Under the title, the stars in the middle of the chart are
 faded to bare vellum.
 
-The title is not set as type. It is written on the page in the film's own
+The titles are not set as type. They are written on the page in the film's own
 font: each letter appears along the way the font's pen went through it, stroke
-by stroke, and the end of a stroke has the shape of the nib. Its two lines are
-written at the same time. The ink is darker
-for a third of a second, while it is wet. When the title is whole, it is the
-font's lettering exactly.
+by stroke, and the end of a stroke has the shape of the nib. The three lines of
+the first begin one after another; the two of the last are written at the same
+time. The ink is darker for a third of a second, while it is wet. When a title
+is whole, it is the font's lettering exactly. The words of neither are in the
+manuscript.
 
 The camera reaches the chart by rising from the top of the pipes page
 (f78r), and for that the two are put on one sheet. The vellum of the chart's

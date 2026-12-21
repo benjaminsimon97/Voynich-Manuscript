@@ -42,8 +42,8 @@ const LAYERS: Record<ShotName, Layers> = baths;
 
 // A shot takes this many frames to come up through the one before it.
 const FADE = 24;
-// The notes fall on frames 84, 172 and 260 of the scene: 12.00, 14.93 and
-// 17.87 seconds into the film. Each shot but the first begins half a fade
+// The notes fall on frames 84, 172 and 260 of the scene: 15.00, 17.93 and
+// 20.87 seconds into the film. Each shot but the first begins half a fade
 // before its note, and each but the last ends half a fade after the next.
 const SHOTS: { name: ShotName; from: number; to: number }[] = [
   { name: "pool", from: 0, to: 84 + FADE / 2 },

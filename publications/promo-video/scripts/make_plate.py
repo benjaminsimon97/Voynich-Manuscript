@@ -10,6 +10,11 @@ page_f9v.jpg is the view that opens the film: a stretch of f9v with its
 writing left as it is and the plant taken out, so the plant's cut-out can lift
 off it. The gap is filled with the same tone and grain.
 
+page_f9v_bare.jpg is the same view with the writing taken off as well. In the
+film the old writing fades from the page, and the film's title is written in
+its place. Only the writing goes: the stains, the hole in the vellum, the
+fold and what shows of the page across it are all left as they are.
+
 ground.jpg is the ground the garden stands in: the green wash of the great
 leaf of f2v, thinned with the colour of the page and re-made as a seamless
 texture that never repeats a brush stroke. It is saved again at a half, a
@@ -35,6 +40,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from cut_garden import ERASE
+
 PROJECT = Path(__file__).resolve().parent.parent
 SCAN = PROJECT / "assets" / "source" / "f9v_1006093.png"
 LEAF = PROJECT / "assets" / "source" / "f2v_1006079.png"
@@ -45,6 +52,10 @@ MANIFEST = PROJECT / "src" / "plate.manifest.json"
 SIZE = (2304, 1296)
 PAGE = (330, 1100, 2630, 2394)     # a 16:9 stretch of the page: left, top, right, bottom
 OPENING = (320, 420, 2720, 1770)   # the 16:9 stretch the film opens on
+# The part of that view the writing is taken off, as corners in the plate's own
+# pixels: everything to the right of the fold and of the hole.
+WRITTEN = [(225, 0), (2304, 0), (2304, 1010), (235, 1010), (235, 700)]
+INK = (13, 26)                     # how much darker than the page round it ink is: at least, and somewhere in a stroke
 GRAIN = (360, 2700, 1060, 3400)    # a patch with nothing drawn on it
 GREEN = (1340, 1170, 2044, 1874)   # a stretch of the great leaf of f2v with nothing on it but its paint
 GROUND = 2048                      # the ground's texture is a square this wide
@@ -115,6 +126,32 @@ def stretch(scan: np.ndarray, box: tuple[int, int, int, int]) -> np.ndarray:
     return cv2.resize(scan[top:bottom, left:right], SIZE, interpolation=cv2.INTER_AREA)
 
 
+def without_writing(page: np.ndarray, grain: np.ndarray) -> np.ndarray:
+    """The page with the writing on it gone.
+
+    Ink is what is darker than the page close round it, in strokes thin enough
+    to be closed over. It is replaced by the page's own colour close by, and
+    the same grain as everywhere else.
+    """
+    disc = lambda across: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (across, across))  # noqa: E731
+    light = cv2.cvtColor(np.clip(page, 0, 255).astype(np.uint8), cv2.COLOR_BGR2LAB)[..., 0].astype(np.float32)
+    light = cv2.GaussianBlur(light, (0, 0), 1.2)
+    around = cv2.GaussianBlur(cv2.morphologyEx(light, cv2.MORPH_CLOSE, disc(31)), (0, 0), 10)
+    faint, dark = (around - light > least for least in INK)
+    _, marks = cv2.connectedComponents(faint.astype(np.uint8), connectivity=8)
+    strokes = np.unique(marks[dark & faint])
+    ink = np.isin(marks, strokes[strokes > 0]).astype(np.uint8)
+    ink &= cv2.fillPoly(np.zeros_like(ink), [np.array(WRITTEN, np.int32)], 1)
+
+    clear = 1 - cv2.dilate(ink, disc(9)).astype(np.float32)
+    total, weight = np.zeros_like(page), np.full(ink.shape, 1e-4, np.float32)
+    for share, reach in ((1.0, 9), (0.05, 30)):
+        total += share * cv2.GaussianBlur(page * clear[..., None], (0, 0), reach)
+        weight += share * cv2.GaussianBlur(clear, (0, 0), reach)
+    gone = cv2.GaussianBlur(cv2.dilate(ink, disc(13)).astype(np.float32), (0, 0), 2)[..., None]
+    return page * (1 - gone) + (total / weight[..., None] + grain) * gone
+
+
 def main() -> int:
     scan = cv2.imread(str(SCAN))
     if scan is None:
@@ -144,24 +181,36 @@ def main() -> int:
     x0, y0, x1, y1 = json.loads(GARDEN.read_text())["f9v"]["box"]
     outline = np.zeros(scan.shape[:2], np.uint8)
     outline[y0:y1, x0:x1] = cv2.resize(plant[..., 3], (x1 - x0, y1 - y0), interpolation=cv2.INTER_LINEAR)
-    gone = cv2.dilate((stretch(outline, OPENING) > 40).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)))
-    gone = cv2.GaussianBlur(gone.astype(np.float32), (0, 0), 2.5)[..., None]
+    plant_is = (stretch(outline, OPENING) > 40).astype(np.uint8)
+    gone, close = (cv2.dilate(plant_is, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (wide, wide))) for wide in (17, 5))
+    # The words that touch the plant, which the cutting left behind, stay on
+    # the page right up to it.
+    words = np.zeros(scan.shape[:2], np.uint8)
+    for left, top, right, bottom in ERASE["f9v"]:
+        words[top:bottom, left:right] = 255
+    gone = np.where(stretch(words, OPENING) > 127, close, gone)
+    gone = cv2.GaussianBlur(gone.astype(np.float32), (0, 0), 1.5)[..., None]
     fill = tone_of(np.where(gone > 0.02, 0, page).astype(np.uint8), (5, 16, 60)) + grain
     opening = page * (1 - gone) + fill * gone
-    cv2.imwrite(str(OUT / "page_f9v.jpg"), np.clip(opening, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
+    for name, view in (("page_f9v", opening), ("page_f9v_bare", without_writing(opening.astype(np.float32), grain))):
+        cv2.imwrite(str(OUT / f"{name}.jpg"), np.clip(view, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
 
     MANIFEST.write_text(
         json.dumps(
             {
                 "vellum": {"file": "layers/plate/vellum.jpg", "box": list(PAGE)},
-                "page_f9v": {"file": "layers/plate/page_f9v.jpg", "box": list(OPENING)},
+                "page_f9v": {
+                    "file": "layers/plate/page_f9v.jpg",
+                    "bare": "layers/plate/page_f9v_bare.jpg",
+                    "box": list(OPENING),
+                },
                 "ground": {"file": "layers/plate/ground.jpg", "smaller": copies, "side": GROUND, "box": list(GREEN)},
             },
             indent=2,
         )
         + "\n"
     )
-    print(f"wrote {OUT / 'vellum.jpg'}, {OUT / 'page_f9v.jpg'}, {OUT / 'ground.jpg'} and {MANIFEST}")
+    print(f"wrote vellum.jpg, page_f9v.jpg, page_f9v_bare.jpg and ground.jpg to {OUT}, and {MANIFEST}")
     return 0
 
 

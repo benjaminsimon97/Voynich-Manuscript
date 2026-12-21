@@ -9,19 +9,23 @@ import {
   useCurrentFrame,
 } from "remotion";
 import garden from "./garden.manifest.json";
+import { Handwritten } from "./Handwriting";
 import plates from "./plate.manifest.json";
 import { FPS, HEIGHT, SCENES, WIDTH } from "./timing";
 
 // The garden: a page, then a field. Frames count from the start of the scene.
-//   0 -  76  The page: a real page; its plant lifts slowly off the vellum.
-//  76 - 150  The page dissolves slowly into a wide field of plants, seen from
+//   0 - 166  The page: a real page (f9v). The writing on it fades, and its
+//            plant lifts off the vellum and leans aside, as if a breeze had
+//            taken it. In the room they leave, a pen writes the film's
+//            title, which is whole by frame 138.
+// 166 - 240  The page dissolves slowly into a wide field of plants, seen from
 //            above. The field is already there, every plant standing in the
 //            ground, and the camera is already on its way in.
-// 150 - 276  The camera comes down into the field at a walking pace, among
+// 240 - 366  The camera comes down into the field at a walking pace, among
 //            the plants, toward the one with the great round leaf and into
 //            the leaf itself. Only the last frames hold nothing but green.
-const PAGE_HOLDS = 76;
-const PAGE_ENDS = 150;
+const PAGE_HOLDS = 166;
+const PAGE_ENDS = 240;
 const TRAVEL_STARTS = PAGE_HOLDS;
 export const GARDEN_ENDS = SCENES[0].to - SCENES[0].from;
 
@@ -74,6 +78,61 @@ export const Vignette: React.FC = () => (
 // The page
 // ---------------------------------------------------------------------------
 
+// The title that opens the film, in the place the page's own writing had: down
+// the left of the page and round the plant, as the writing went. For each
+// line, which one it is in the title's manifest, where it begins and stands
+// in the frame, how large it is, the frames it is written in and the ink of
+// its first letter. The lines overlap in time, each begun while the one above
+// it is being finished.
+const DRIES = 10; // frames a stroke takes to dry
+const INK = { ink: "rgb(58, 40, 24)", wet: "rgb(22, 13, 6)" };
+// The two great words begin in the blue of the flowers.
+const BLUE = { ink: "rgb(38, 66, 112)", wet: "rgb(18, 34, 68)" };
+const TITLE = [
+  { line: 2, left: 180, foot: 230, size: 180, from: 18, to: 52, initial: INK },
+  {
+    line: 3,
+    left: 180,
+    foot: 492,
+    size: 325,
+    from: 34,
+    to: 118,
+    initial: BLUE,
+  },
+  {
+    line: 4,
+    left: 185,
+    foot: 757,
+    size: 153,
+    from: 54,
+    to: 138,
+    initial: BLUE,
+  },
+];
+
+const OpeningTitle: React.FC<{ frame: number }> = ({ frame }) => (
+  <AbsoluteFill style={{ mixBlendMode: "multiply" }}>
+    {TITLE.map(({ from, to, ...line }) => (
+      <Handwritten
+        key={line.line}
+        {...line}
+        {...INK}
+        written={(frame - from) / (to - from)}
+        dries={DRIES / (to - from)}
+      />
+    ))}
+  </AbsoluteFill>
+);
+
+// The page's own writing fades from the top left to the bottom right, the
+// way the pen comes after it. The edge of the fading is this wide, as a
+// share of the way across the page.
+const FADES = [2, 78];
+const FADING = 45;
+// Where the plant is when it has leant aside: how far to the right and down,
+// and how much smaller. It turns by itself as it goes, in one piece.
+const ASIDE = { right: 50, down: 25, scale: 0.92, by: [14, 104] };
+
 const Page: React.FC<{ frame: number }> = ({ frame }) => {
   const plate = plates.page_f9v;
   const close = LAYERS.f9v_close;
@@ -92,32 +151,46 @@ const Page: React.FC<{ frame: number }> = ({ frame }) => {
     (close.box[2] - close.box[0]);
   const footDown =
     (whole.box[3] - close.box[1]) / (close.box[3] - close.box[1]);
-  // It lifts toward the camera about the middle of what the frame shows of
-  // it, so that it rises where it lies and does not slide up the page.
-  const middleDown =
-    ((Math.max(close.box[1], plate.box[1]) +
-      Math.min(close.box[3], plate.box[3])) /
-      2 -
-      close.box[1]) /
-    (close.box[3] - close.box[1]);
 
-  const push = interpolate(frame, [0, PAGE_ENDS], [1, 1.1]);
-  const lift = interpolate(frame, [20, 84], [0, 1], {
+  const push = interpolate(frame, [0, PAGE_ENDS], [1, 1.05]);
+  const lift = interpolate(frame, [12, 76], [0, 1], {
     ...CLAMP,
     easing: Easing.inOut(Easing.cubic),
   });
-  // Half a degree either way, once over in rather more than three seconds:
-  // the whole cut-out leans as one sheet and comes slowly back.
-  const sway = lift * 0.5 * Math.sin((frame / FPS) * Math.PI * 0.6 + 0.4);
+  const aside = interpolate(frame, ASIDE.by, [0, 1], {
+    ...CLAMP,
+    easing: Easing.inOut(Easing.sin),
+  });
+  // A slow breeze: the whole cut-out leans as one sheet and comes slowly
+  // back, by most of a degree either way, never twice quite alike.
+  const seconds = frame / FPS;
+  const sway =
+    lift *
+    (0.1 +
+      0.6 * Math.sin(seconds * Math.PI * 0.6 + 0.4) +
+      0.25 * Math.sin(seconds * Math.PI * 0.37 + 2));
+
+  const fade = interpolate(frame, FADES, [-FADING, 100], CLAMP);
+  const fades = `linear-gradient(115deg, transparent ${fade}%, black ${fade + FADING}%)`;
+  const plateStyle: React.CSSProperties = {
+    position: "absolute",
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+  };
 
   return (
     <AbsoluteFill
-      style={{ transform: `scale(${push})`, transformOrigin: "62% 42%" }}
+      style={{ transform: `scale(${push})`, transformOrigin: "65% 45%" }}
     >
-      <Img
-        src={staticFile(plate.file)}
-        style={{ width: "100%", height: "100%", objectFit: "cover" }}
-      />
+      <Img src={staticFile(plate.bare)} style={plateStyle} />
+      {frame < FADES[1] ? (
+        <Img
+          src={staticFile(plate.file)}
+          style={{ ...plateStyle, maskImage: fades, WebkitMaskImage: fades }}
+        />
+      ) : null}
+      <OpeningTitle frame={frame} />
       <div
         style={{
           position: "absolute",
@@ -125,8 +198,8 @@ const Page: React.FC<{ frame: number }> = ({ frame }) => {
           top,
           width,
           height,
-          transformOrigin: `50% ${middleDown * 100}%`,
-          transform: `translate(${-5 * lift}px, ${-9 * lift}px) scale(${1 + 0.03 * lift})`,
+          transformOrigin: "50% 100%",
+          transform: `translate(${ASIDE.right * aside}px, ${ASIDE.down * aside}px) scale(${1 + (ASIDE.scale - 1) * aside})`,
         }}
       >
         <Img
@@ -785,8 +858,8 @@ const GreatLeaf: React.FC<{
 
 export const Garden: React.FC = () => {
   const frame = useCurrentFrame();
-  // The page dissolves into the field: its writing fades from the vellum
-  // and the field, which is there already, comes through.
+  // The page dissolves into the field: the title goes with it, and the
+  // field, which is there already, comes through.
   const page = interpolate(frame, [PAGE_HOLDS, PAGE_ENDS], [1, 0], {
     ...CLAMP,
     easing: Easing.inOut(Easing.sin),

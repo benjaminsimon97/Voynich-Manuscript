@@ -1,7 +1,7 @@
 # Voynich English
 
 A font of English letters drawn in the hand of the Voynich manuscript
-(Beinecke MS 408), made for the title of the promo film. It is meant to be
+(Beinecke MS 408), made for the titles of the promo film. It is meant to be
 read at once as English and to look as if the manuscript's scribe had written
 it.
 
@@ -77,10 +77,11 @@ pen goes after both.
 
 ## In the film
 
-The film does not set its title as type. It writes it by hand, along the same
-pen paths the font is built from. `../scripts/build_title.py` sets the two
-lines with the font and writes out, for each letter, its outline and the way
-the pen went through it. `../src/Handwriting.tsx` lays the ink down along
+The film has two titles in this font: "The Voynich Manuscript" at the start and
+"Shekhinah: The Divine Feminine" at the end. It does not set them as type. It
+writes them by hand, along the same pen paths the font is built from.
+`../scripts/build_title.py` sets their lines with the font and writes out, for
+each letter, its outline and the way the pen went through it. `../src/Handwriting.tsx` lays the ink down along
 that way. After rebuilding the font, run it again:
 
 ```bash

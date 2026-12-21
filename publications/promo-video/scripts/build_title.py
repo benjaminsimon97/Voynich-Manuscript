@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Write out the film's title as the pen wrote it.
+"""Write out the film's two titles as the pen wrote them.
 
-The title is lettered in Voynich English (font/). The film does not set it
-as type: it writes it on the page, stroke by stroke. For that it needs two
-things for every letter of the title: the letter's outline, as the font holds
+The titles are lettered in Voynich English (font/). The film does not set them
+as type: it writes them on the page, stroke by stroke. For that it needs two
+things for every letter of a title: the letter's outline, as the font holds
 it, and the way the pen went through it (font/letters.py and font/pen.py,
 which the font itself is built from).
 
-This script sets the two lines with the font as a browser would: T and h
+This script sets each line with the font as a browser would: T and h
 joined, the last h and the last e of a word in their own forms, and each
 letter in its four writings in turn. It then writes out, for each letter in
 its place, the outline and the pen's way through it.
@@ -38,7 +38,10 @@ from letters import LETTERS  # noqa: E402
 
 MANIFEST = PROJECT / "src" / "title.manifest.json"
 
-LINES = ["Shekhinah", "The Divine Feminine"]
+LINES = [
+    "Shekhinah", "The Divine Feminine",  # the title that ends the film (src/Sky.tsx)
+    "The", "Voynich", "Manuscript",      # the one that opens it (src/Garden.tsx)
+]
 
 
 def number(value: float) -> str:

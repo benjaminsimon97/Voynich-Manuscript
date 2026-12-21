@@ -2,12 +2,12 @@
 """Put the sound on the film and write the file for X.
 
 The picture is the silent render of the film. The music is the owner's own
-track: its first thirty-three seconds, faded out under the title. With
---laughter, a few short giggles from the laughter takes are laid over the
-bath shots as well: faint, some way off in a ringing room, with gaps between
-them. The mix
-is brought to about -14 LUFS with one gain for the whole film, and a limiter
-catches the few peaks that would go over.
+track, from its start, with three seconds of it heard twice under the garden,
+and faded out under the last title. With --laughter, a few short giggles from
+the laughter takes are laid over the bath shots as well: faint, some way off
+in a ringing room, with gaps between them. The mix is brought to about -14
+LUFS with one gain for the whole film, and a limiter catches the few peaks
+that would go over.
 
 Usage:
     npx remotion render Promo out/film/picture.mp4 --image-format=png --color-space=bt709
@@ -34,26 +34,34 @@ TAKES = PROJECT / "assets" / "audio" / "auditions"
 FILM = PROJECT / "out" / "film" / "shekhinah-promo.mp4"
 FILM_WITH_LAUGHTER = PROJECT / "out" / "film" / "shekhinah-promo-laughter.mp4"
 
-LENGTH = 33.0           # seconds
-# The track itself falls quiet after 0:30 and swells again from 0:32. The fade
-# starts in that quiet and drops faster than a straight one: the film ends on
-# the track's own dying note, and the swell never comes up.
-MUSIC_FADES_FROM = 30.8
+LENGTH = 36.0           # seconds
+# The title that opens the film takes three seconds that the track does not
+# have there. At 0:07.7 the music goes back three seconds and plays them again,
+# so that every later note still falls on its picture. The chimes keep no beat,
+# and the two stretches melt into each other over most of a second, so there is
+# no step to hear.
+AGAIN_FROM = 7.7
+AGAIN = 3.0
+MELTS = 0.8
+# The track itself falls quiet at 0:33 of the film and swells again from 0:35.
+# The fade starts in that quiet and drops faster than a straight one: the film
+# ends on the track's own dying note, and the swell never comes up.
+MUSIC_FADES_FROM = 33.8
 MUSIC_FADE = "qua"      # ffmpeg's name for the curve: the square of what is left
 LOUDNESS = -14.0        # LUFS, for the whole mix
 CEILING = -2.0          # dBFS; the limiter holds peaks under this
 STEREO = "aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo"
 
-# The laughter. The three bath shots with bathers in them run from 0:09.2 to
-# 0:17.9, and each has one giggle. The rose, which follows them, has no
+# The laughter. The three bath shots with bathers in them run from 0:12.2 to
+# 0:20.9, and each has one giggle. The rose, which follows them, has no
 # bathers in it and no laughter. Each piece: the take, where the piece starts
 # in the take, how long it is and where it falls in the film, all in seconds,
 # and how far to one side it sits, from -1 (left) to 1 (right). The takes are
 # described in scripts/audio-prompts.md.
 LAUGHTER = [
-    ("sfx-dry-giggle-3.mp3", 0.1, 1.5, 9.9, -0.3),
-    ("sfx-dry-giggle-1.mp3", 1.9, 1.5, 13.2, 0.35),
-    ("sfx-dry-giggle-2.mp3", 1.6, 1.1, 15.5, -0.2),
+    ("sfx-dry-giggle-3.mp3", 0.1, 1.5, 12.9, -0.3),
+    ("sfx-dry-giggle-1.mp3", 1.9, 1.5, 16.2, 0.35),
+    ("sfx-dry-giggle-2.mp3", 1.6, 1.1, 18.5, -0.2),
 ]
 UNDER = 18.0            # how far under the music each piece sits, in LU
 ROOM = 1.5              # seconds the room rings on after a laugh
@@ -124,7 +132,11 @@ def main() -> int:
     for take in takes:
         inputs += ["-i", str(take)]
     fade = LENGTH - MUSIC_FADES_FROM
-    music = (f"[1:a]atrim=0:{LENGTH},asetpts=PTS-STARTPTS,{STEREO},"
+    until, back = AGAIN_FROM + MELTS / 2, AGAIN_FROM - AGAIN - MELTS / 2
+    music = (f"[1:a]{STEREO},asplit[first][second];"
+             f"[first]atrim=0:{until},asetpts=PTS-STARTPTS[first];"
+             f"[second]atrim={back}:{back + LENGTH},asetpts=PTS-STARTPTS[second];"
+             f"[first][second]acrossfade=d={MELTS}:c1=qsin:c2=qsin,atrim=0:{LENGTH},"
              f"afade=t=out:st={MUSIC_FADES_FROM}:d={fade}:curve={MUSIC_FADE}")
     sound = music
     if asked.laughter:

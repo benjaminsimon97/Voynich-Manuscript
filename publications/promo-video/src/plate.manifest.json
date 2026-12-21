@@ -10,6 +10,7 @@
   },
   "page_f9v": {
     "file": "layers/plate/page_f9v.jpg",
+    "bare": "layers/plate/page_f9v_bare.jpg",
     "box": [
       320,
       420,
