@@ -44,15 +44,15 @@ CEILING = -2.0          # dBFS; the limiter holds peaks under this
 STEREO = "aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo"
 
 # The laughter. The three bath shots with bathers in them run from 0:09.2 to
-# 0:17.9, and each has one giggle. The rose, which follows them, has no
+# 0:20.0, and each has one giggle. The rose, which follows them, has no
 # bathers in it and no laughter. Each piece: the take, where the piece starts
 # in the take, how long it is and where it falls in the film, all in seconds,
 # and how far to one side it sits, from -1 (left) to 1 (right). The takes are
 # described in scripts/audio-prompts.md.
 LAUGHTER = [
     ("sfx-dry-giggle-3.mp3", 0.1, 1.5, 9.9, -0.3),
-    ("sfx-dry-giggle-1.mp3", 1.9, 1.5, 13.2, 0.35),
-    ("sfx-dry-giggle-2.mp3", 1.6, 1.1, 15.5, -0.2),
+    ("sfx-dry-giggle-1.mp3", 1.9, 1.5, 13.9, 0.35),
+    ("sfx-dry-giggle-2.mp3", 1.6, 1.1, 17.1, -0.2),
 ]
 UNDER = 18.0            # how far under the music each piece sits, in LU
 ROOM = 1.5              # seconds the room rings on after a laugh

@@ -52,13 +52,13 @@ sound effects in stereo, speech in mono).
 
 The version of the film with laughter uses three short pieces, all from set
 2, laid by `scripts/mix_film.py` over the three shots that have bathers in
-them (0:09.2 to 0:17.9), one in each. The rose, which follows them, has none:
+them (0:09.2 to 0:20.0), one in each. The rose, which follows them, has none:
 
 | Take | From | Length | At, in the film | Sits |
 |---|---|---|---|---|
 | `sfx-dry-giggle-3` | 0.1 s | 1.5 s | 0:09.9 | a little to the left |
-| `sfx-dry-giggle-1` | 1.9 s | 1.5 s | 0:13.2 | a little to the right |
-| `sfx-dry-giggle-2` | 1.6 s | 1.1 s | 0:15.5 | a little to the left |
+| `sfx-dry-giggle-1` | 1.9 s | 1.5 s | 0:13.9 | a little to the right |
+| `sfx-dry-giggle-2` | 1.6 s | 1.1 s | 0:17.1 | a little to the left |
 
 Each piece fades in over a quarter of a second and out over 0.6 seconds, is
 brought to 18 LU under the music, and rings on for a second and a half in a

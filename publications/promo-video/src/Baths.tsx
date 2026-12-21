@@ -2,27 +2,28 @@ import React from "react";
 import {
   AbsoluteFill,
   Easing,
-  Freeze,
   Img,
   interpolate,
   staticFile,
   useCurrentFrame,
 } from "remotion";
 import baths from "./baths.manifest.json";
-import { Garden, GARDEN_ENDS, LEAF_PACE, Vignette } from "./Garden";
+import { Vignette } from "./Garden";
 import { Handwritten, type Writing } from "./Handwriting";
 import { Shutter, SHUTTER } from "./Shutter";
 import { FPS, HEIGHT, WIDTH } from "./timing";
 
 // The baths: four shots. There is no cut between them: each comes up through
-// the one before it, and is half way up on a note of the music. Frames count
+// the one before it, and is half way up on a chime of the music. Frames count
 // from the start of the scene.
-//   0 -  96  The pool (f78r): the camera comes in through the leaf and settles.
-//  72 - 184  The slide (f75r): the camera stands well back from the page
+//   0 - 141  The pool (f78r): it comes up through the great leaf at the end
+//            of the garden (Composition.tsx), and the camera settles into a
+//            slow push.
+// 111 - 251  The slide (f75r): the camera stands well back from the page
 //            and follows the chute slowly down to the pool.
-// 160 - 272  The crowns (f82r): along the green pool and the crowned women
+// 221 - 353  The crowns (f82r): along the green pool and the crowned women
 //            in it and round it.
-// 248 - 394  The rose (Rosettes foldout): the camera closes on the roundel
+// 323 - 472  The rose (Rosettes foldout): the camera closes on the roundel
 //            with thirteen blue rays, whose star turns slowly. Over its
 //            last frames the sky comes up through it in the same way
 //            (Composition.tsx), and the camera and the star keep going.
@@ -42,15 +43,15 @@ type ShotName = keyof typeof baths;
 const LAYERS: Record<ShotName, Layers> = baths;
 
 // A shot takes this many frames to come up through the one before it.
-const FADE = 24;
-// The notes fall on frames 84, 172 and 260 of the scene: 12.00, 14.93 and
-// 17.87 seconds into the film. Each shot but the first begins half a fade
-// before its note, and each but the last ends half a fade after the next.
+const FADE = 30;
+// The chimes ring on frames 126, 236 and 338 of the scene: 12.91, 16.58 and
+// 19.98 seconds into the film. Each shot but the first begins half a fade
+// before its chime, and each but the last ends half a fade after the next.
 const SHOTS: { name: ShotName; from: number; to: number }[] = [
-  { name: "pool", from: 0, to: 84 + FADE / 2 },
-  { name: "slide", from: 84 - FADE / 2, to: 172 + FADE / 2 },
-  { name: "crowns", from: 172 - FADE / 2, to: 260 + FADE / 2 },
-  { name: "rose", from: 260 - FADE / 2, to: 394 },
+  { name: "pool", from: 0, to: 126 + FADE / 2 },
+  { name: "slide", from: 126 - FADE / 2, to: 236 + FADE / 2 },
+  { name: "crowns", from: 236 - FADE / 2, to: 338 + FADE / 2 },
+  { name: "rose", from: 338 - FADE / 2, to: 472 },
 ];
 
 // The names the film writes on two of the pages, where the vellum is bare:
@@ -60,18 +61,17 @@ const SHOTS: { name: ShotName; from: number; to: number }[] = [
 // begun one after another and written side by side, so that none is hurried.
 const NAMES: Partial<Record<ShotName, Writing[]>> = {
   pool: [
-    { line: 2, left: 1985, foot: 1301, size: 78, from: 10, to: 36 },
-    { line: 5, left: 2128, foot: 1301, size: 78, from: 16, to: 64 },
+    { line: 2, left: 1985, foot: 1301, size: 78, from: 14, to: 44 },
+    { line: 5, left: 2128, foot: 1301, size: 78, from: 22, to: 82 },
   ],
   crowns: [
-    { line: 2, left: 1098, foot: 2634, size: 64, from: 8, to: 32 },
-    { line: 6, left: 1215, foot: 2634, size: 64, from: 16, to: 64 },
-    { line: 7, left: 1268, foot: 2689, size: 64, from: 24, to: 72 },
+    { line: 2, left: 1098, foot: 2634, size: 64, from: 8, to: 34 },
+    { line: 6, left: 1215, foot: 2634, size: 64, from: 16, to: 68 },
+    { line: 7, left: 1268, foot: 2689, size: 64, from: 26, to: 80 },
   ],
 };
 
 const HOLD = 3;
-const LEAF_CLEARS = 10;
 const SHADOW = "70, 48, 20";
 
 const CLAMP = {
@@ -102,11 +102,11 @@ const STAR_TURNS = 0.11;
 // stops inside its shot. `frame` counts from the start of the shot, and
 // `length` is the whole of it, with the frames it shares with its neighbours.
 const CAMERAS: Record<ShotName, (frame: number, length: number) => Camera> = {
-  // Comes in through the leaf, carried on by the garden's last move, and
-  // settles into a slow push toward the bathers.
+  // Comes up through the leaf still moving in, as the camera in the garden
+  // is, and settles into a slow push toward the bathers.
   pool: (frame, length) => {
-    const settled = 0.0009 * (length - FADE / 2 - frame);
-    const carried = 0.067 * Math.exp(-frame / 10);
+    const settled = 0.0006 * (length - FADE / 2 - frame);
+    const carried = 0.055 * Math.exp(-frame / 24);
     const across = 1440 * Math.exp(settled + carried);
     return { x: 1735 - across / 2, y: 1628 - tall(across) / 2, across };
   },
@@ -276,28 +276,6 @@ const Shot: React.FC<{ name: ShotName; frame: number; length: number }> = ({
   );
 };
 
-// The camera went into the great leaf at the end of the garden. It keeps
-// going at the same pace and the green thins at once, from the first frame:
-// the pool is on the far side.
-const ThroughTheLeaf: React.FC<{ frame: number }> = ({ frame }) => {
-  const clears = interpolate(frame, [-1, LEAF_CLEARS], [0, 1], {
-    ...CLAMP,
-    easing: Easing.inOut(Easing.sin),
-  });
-  return (
-    <AbsoluteFill
-      style={{
-        opacity: 1 - clears,
-        transform: `scale(${Math.exp(LEAF_PACE * (frame + 1))})`,
-      }}
-    >
-      <Freeze frame={GARDEN_ENDS - 1}>
-        <Garden />
-      </Freeze>
-    </AbsoluteFill>
-  );
-};
-
 export const Baths: React.FC = () => {
   const frame = useCurrentFrame();
   return (
@@ -321,7 +299,6 @@ export const Baths: React.FC = () => {
         );
       })}
       <Vignette />
-      {frame < LEAF_CLEARS ? <ThroughTheLeaf frame={frame} /> : null}
     </AbsoluteFill>
   );
 };

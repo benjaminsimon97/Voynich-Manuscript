@@ -85,7 +85,7 @@ used, and where, is listed at the top of `scripts/mix_film.py`.
 |---|---|
 | `storyboard.md` | The shots, their timings and source pages |
 | `src/timing.ts` | Frame size, frame rate and scene boundaries |
-| `src/Composition.tsx` | The film: the scenes in order, and the dissolve from the rose into the sky |
+| `src/Composition.tsx` | The film: the scenes in order, and the dissolves from the leaf into the pool and from the rose into the sky |
 | `src/Garden.tsx` | The opening page with its title, and the field of plants |
 | `src/Baths.tsx` | The four bath shots, the names written on two of them, and the fades between them |
 | `src/Sky.tsx` | The rise from the pipes page into the sky, the sky and the title |

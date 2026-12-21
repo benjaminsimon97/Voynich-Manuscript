@@ -23,12 +23,12 @@ import { HEIGHT, WIDTH } from "./timing";
 //            is already there: the face, the sun and the moon lie on the
 //            chart, and round them the twelve medallions are turning in
 //            their ring. They come down into the frame with the chart.
-// 162 - 364  The title. As the camera comes to rest, the face, the sun and
-//            the moon lift away and the stars in the middle fade. The title
-//            is then written on the page by hand, stroke by stroke, both
-//            lines at once, from frame 178. It is whole by frame 286 and
-//            holds for 2.6 seconds, to the end, the ring still turning
-//            round it.
+// 140 - 301  The title. While the camera glides over its last fifty pixels,
+//            the face, the sun and the moon lift away and the stars in the
+//            middle fade. The title is written on the page by hand, stroke
+//            by stroke, both lines at once, from frame 155, when the camera
+//            has nine pixels left to go. It is whole by frame 243 and holds
+//            for 1.9 seconds, to the end, the ring still turning round it.
 // `titleFrom` is the frame the camera comes to rest on (174 in the cut
 // above), and `length` the whole run.
 //
@@ -233,17 +233,17 @@ const Centre: React.FC<{ gone: number }> = ({ gone }) => (
 // ---------------------------------------------------------------------------
 
 // The middle begins to clear this many frames before the camera comes to
-// rest. By then the camera has two pixels left to go.
-const EARLY = 12;
+// rest, so that the end of the rise runs on into the title.
+const EARLY = 34;
 // When the title is written, in frames from there. The two lines are written
 // at once, as if by two pens: the name and, in a smaller, quicker hand, the
-// line under it. They begin together and end together, 3.6 seconds later,
-// which is 2.6 seconds before the film ends.
-const WRITES = { from: 16, to: 124 };
+// line under it. They begin together and end together, 2.9 seconds later,
+// which is 1.9 seconds before the film ends.
+const WRITES = { from: 15, to: 103 };
 
 // The title lies on the page. `place` is how the page is seen on this frame
-// against how it is seen on the last: the camera is still coming a very
-// little nearer, and the writing stays where it was put.
+// against how it is seen on the last: the camera is still coming to rest,
+// and a very little nearer, and the writing stays where it was put.
 const Title: React.FC<{ frame: number; place: string }> = ({
   frame,
   place,

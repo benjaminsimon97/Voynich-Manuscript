@@ -21,13 +21,15 @@ import { FPS, HEIGHT, SCENES, WIDTH } from "./timing";
 // 106 - 180  The page dissolves slowly into a wide field of plants, seen from
 //            above. The field is already there, every plant standing in the
 //            ground, and the camera is already on its way in.
-// 180 - 276  The camera comes down into the field at a walking pace, among
-//            the plants, toward the one with the great round leaf and into
-//            the leaf itself. Only the last frames hold nothing but green.
+// 180 - 291  The camera comes down into the field at a walking pace, among
+//            the plants, toward the one with the great round leaf, and slows
+//            as it nears it. Over the last thirty frames, while the leaf
+//            grows to fill the frame, the first of the baths comes up through
+//            it (Composition.tsx).
 const PAGE_HOLDS = 106;
 const PAGE_ENDS = 180;
 const TRAVEL_STARTS = PAGE_HOLDS;
-export const GARDEN_ENDS = SCENES[0].to - SCENES[0].from;
+const GARDEN_ENDS = SCENES[0].to - SCENES[0].from;
 
 const CLAMP = {
   extrapolateLeft: "clamp",
@@ -208,26 +210,29 @@ type Standing = {
 
 const FOCAL = 1100; // a plant this far from the camera shows at its own size
 
-// The camera flies straight at the great leaf, from above the field and far
-// back, at a walking pace that quickens a little. It never slows down, so
-// the leaf fills the frame only for the last moments. The film leaves out the
-// first second of the way, so the camera is already moving on it when the
-// field begins to show.
-const LEFT_OUT = 30;
-const LENGTH = GARDEN_ENDS - TRAVEL_STARTS + LEFT_OUT;
-const FAR = 3300; // how far from the leaf the camera sets out
-const INSIDE = 226; // this close, the frame lies wholly inside the leaf
-const IN_BY = 2; // frames before the end at which the camera is that close
-const SLOW = 0.75; // its pace at the start, as a share of its mean pace
-const QUICKENS = 2;
-const gone = (share: number) => SLOW * share + (1 - SLOW) * share ** QUICKENS;
-const distanceLeft = (frame: number) =>
-  FAR - (FAR - INSIDE) * gone(frame / (LENGTH - IN_BY));
-// The share of the distance left that the camera closes on its last frame.
-// The baths go on from the last frame of the garden at this pace.
-export const LEAF_PACE =
-  (distanceLeft(LENGTH - 2) - distanceLeft(LENGTH - 1)) /
-  distanceLeft(LENGTH - 1);
+// The camera flies straight at the great leaf, from above the field. A thing
+// grows faster in the frame the nearer the camera is to it, so at one pace
+// the last of the way would look like a plunge. The camera goes slower the
+// nearer it comes: at nearly its full pace far off, at half of it when it is
+// EASES away, and slower still beyond that, so that the leaf opens evenly.
+const LENGTH = GARDEN_ENDS - TRAVEL_STARTS;
+const FAR = 3300; // how far into the field the leaf stands
+const SETS_OUT = 2200; // how far from the leaf the camera sets out
+const ARRIVES = 320; // and how far from it the camera is on its last frame
+const EASES = 500;
+// The time the way takes from a distance to the leaf, at a full pace of one.
+const wayFrom = (left: number) => left + EASES * Math.log(left);
+const PACE = (wayFrom(SETS_OUT) - wayFrom(ARRIVES)) / (LENGTH - 1);
+// How far the camera has left to go on a frame: `wayFrom` turned about, by
+// Newton's method. Begun from the near end it closes in from one side only.
+const distanceLeft = (frame: number) => {
+  const time = wayFrom(SETS_OUT) - PACE * frame;
+  let left = ARRIVES;
+  for (let round = 0; round < 8; round++) {
+    left -= (wayFrom(left) - time) / (1 + EASES / left);
+  }
+  return left;
+};
 // How far below the horizon the leaf shows, in pixels. This is the slope the
 // camera comes down: steep at first, when it looks over the whole field,
 // and flatter at the end, when it is down among the plants.
@@ -274,7 +279,7 @@ const cameraAt = (frame: number): Camera => {
   const left = distanceLeft(frame);
   const down = interpolate(
     frame,
-    [0, LENGTH - IN_BY],
+    [0, LENGTH - 1],
     [LOOKS_DOWN.from, LOOKS_DOWN.to],
     { ...CLAMP, easing: Easing.inOut(Easing.sin) },
   );
@@ -840,9 +845,7 @@ export const Garden: React.FC = () => {
   });
   return (
     <AbsoluteFill style={{ backgroundColor: "#d6c7b2" }}>
-      {frame >= TRAVEL_STARTS ? (
-        <Grove frame={frame - TRAVEL_STARTS + LEFT_OUT} />
-      ) : null}
+      {frame >= TRAVEL_STARTS ? <Grove frame={frame - TRAVEL_STARTS} /> : null}
       {page > 0 ? (
         <AbsoluteFill style={{ opacity: page }}>
           <Page frame={frame} />
