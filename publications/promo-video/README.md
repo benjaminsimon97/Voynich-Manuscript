@@ -1,6 +1,6 @@
 # Shekhinah promo video
 
-A 36-second animated promo (1920×1080, 30 fps) built from the pages of
+A 33-second animated promo (1920×1080, 30 fps) built from the pages of
 Beinecke MS 408: a plant page on which the title "The Voynich Manuscript" is
 written, a field of the manuscript's plants, its bathing pools, the
 rose of the Rosettes foldout, and a sky of its zodiac figures, ending on the
@@ -41,10 +41,10 @@ changes. `build_baths.py --check` also writes sheets to `out/baths/` that show
 which piece each figure is cut as, the page with the figures taken away, and
 each retouch before and after.
 
-The two titles need no scans. `scripts/build_title.py` writes out their letters
-and the way the pen goes through each, into `src/title.manifest.json`, which is
-in the repository. Run it again only when the font or the words of a title
-change. It needs the font's own tools ([font/README.md](font/README.md)) and
+The two titles, and the names written over two of the baths, need no scans.
+`scripts/build_title.py` writes out their letters and the way the pen goes
+through each, into `src/title.manifest.json`, which is in the repository. Run it
+again only when the font or the words change. It needs the font's own tools ([font/README.md](font/README.md)) and
 `uharfbuzz`.
 
 ```bash
@@ -87,9 +87,9 @@ used, and where, is listed at the top of `scripts/mix_film.py`.
 | `src/timing.ts` | Frame size, frame rate and scene boundaries |
 | `src/Composition.tsx` | The film: the scenes in order, and the dissolve from the rose into the sky |
 | `src/Garden.tsx` | The opening page with its title, and the field of plants |
-| `src/Baths.tsx` | The four bath shots, and the fades between them |
+| `src/Baths.tsx` | The four bath shots, the names written on two of them, and the fades between them |
 | `src/Sky.tsx` | The rise from the pipes page into the sky, the sky and the title |
-| `src/Handwriting.tsx` | The lettering of both titles, written on the page stroke by stroke |
+| `src/Handwriting.tsx` | The lettering of the titles and names, written on the page stroke by stroke |
 | `src/Shutter.tsx` | The slight smear a travelling camera leaves on the picture |
 | `src/*.manifest.json` | Size and place of each layer, written by the scripts |
 | `scripts/fetch_sources.py` | Downloads the full-size scans from Yale into `assets/source/` |
@@ -97,7 +97,7 @@ used, and where, is listed at the top of `scripts/mix_film.py`.
 | `scripts/make_plate.py` | Makes the bare vellum, the opening page with its writing and without, and the green wash of the garden's ground into `public/layers/plate/` |
 | `scripts/build_baths.py` | Retouches the bath pages, cuts out each bather and the star of the rose, and makes the rippling water of each shot into `public/layers/baths/` |
 | `scripts/build_sky.py` | Makes the star chart with the vellum below it, the ink of the pipes page and the round pieces into `public/layers/sky/` |
-| `scripts/build_title.py` | Sets the titles in the font and writes out each letter's outline and the way the pen went through it |
+| `scripts/build_title.py` | Sets the titles and names in the font and writes out each letter's outline and the way the pen went through it |
 | `scripts/mix_film.py` | Puts the music, and the laughter if asked, on the rendered picture and writes the film |
 | `scripts/bath_look_test.py` | Test frames of the pool with the figures made modest |
 | `scripts/sky_look_test.py` | Test frames of the sky in night blue and on bare vellum, and of the title in candidate fonts |
@@ -172,8 +172,12 @@ font: each letter appears along the way the font's pen went through it, stroke
 by stroke, and the end of a stroke has the shape of the nib. The three lines of
 the first begin one after another; the two of the last are written at the same
 time. The ink is darker for a third of a second, while it is wet. When a title
-is whole, it is the font's lettering exactly. The words of neither are in the
-manuscript.
+is whole, it is the font's lettering exactly.
+
+Two of the bath pages have a name written on them in the same way, where the
+vellum is bare: "The Mikveh" on f78r and "The sacred wedding" on f82r. These
+words, like the titles, are the film's and not the manuscript's. The labels in
+the manuscript's own writing beside them are left as they are.
 
 The camera reaches the chart by rising from the top of the pipes page
 (f78r), and for that the two are put on one sheet. The vellum of the chart's

@@ -1,28 +1,28 @@
 # Storyboard
 
-"Shekhinah: The Divine Feminine". 36 seconds, 1920×1080 (16:9), 30 frames a
+"Shekhinah: The Divine Feminine". 33 seconds, 1920×1080 (16:9), 30 frames a
 second, for X.
 
 ![Twelve storyboard panels](storyboard.jpg)
 
 The panels are rough placements made from small copies of the scans. They
 are an early sketch, not finished frames. The film has since been built and
-recut ten times, and the table below describes it as it now stands. Where
+recut eleven times, and the table below describes it as it now stands. Where
 the sheet differs from it is listed at the foot of this page.
 
 ## Shots
 
 | # | Time | Frames | Shot | What moves | Pages | Sound |
 |---|---|---|---|---|---|---|
-| 1 | 0:00 – 0:05.5 | 0 – 166 | The page and its title | The film opens already pushing toward a plant page, writing and all. The writing fades from the top left, and the plant lifts off the vellum in one piece, leans aside and sways in a slow breeze. Where the writing was, a pen writes "The Voynich Manuscript" in three lines, from 0:00.6 to 0:04.6. The "V" and the "M" are in the blue of the flowers, and the tail of the last "h" goes behind one of them. | f9v; lettering in Voynich English, the film's own font | Music from the first frame |
-| 2 | 0:05.5 – 0:08.0 | 166 – 240 | Into the field | The page dissolves slowly, with its title, into a wide field of plants, seen from above and far back. The title can still be read for the first second of this. The field is already there, every plant standing in the ground, and the camera is already on its way in. | f9v, and the pages of the field | |
-| 3 | 0:08.0 – 0:12.2 | 240 – 366 | The field | The camera comes down into the field at a walking pace, among the plants, toward the one with the great round leaf, and into the leaf. Only the last five frames hold nothing but its green. | f2v and twenty-five more (listed below) | |
-| 4 | 0:12.2 – 0:15.0 | 366 – 450 | Bath 1: the pool | The camera goes on through the green at the same pace. The green clears in a third of a second, the pool is on the far side, and the camera settles into a slow push toward it. Seven bathers drift in the water. | f78r | Giggle, 0:12.9 to 0:14.4 |
-| 5 | 0:15.0 – 0:17.9 | 450 – 538 | Bath 2: the slide | The page comes up through the pool. The camera stands far enough back to hold it from margin to margin, and follows the green chute slowly down to the pool at its foot, a little slower as it arrives. | f75r | Giggle, 0:16.2 to 0:17.7 |
-| 6 | 0:17.9 – 0:20.9 | 538 – 626 | Bath 3: the crowned women | It comes up through the slide. The green pool at the foot of the page, with eleven women in it and round it, most of them crowned. The camera travels along them. | f82r | Giggle, 0:18.5 to 0:19.6 |
-| 7 | 0:20.9 – 0:25.3 | 626 – 760 | The rose | The Rosettes foldout, which comes up through the crowned women. The camera closes slowly on the roundel with thirteen blue rays, and its star turns. It is alone for three seconds. Then, from 0:23.9, the pipes page comes up through it: a dissolve of a second and a half, done on the chime at 0:25.3. The camera and the star keep going under it. | Rosettes foldout | |
-| 8 | 0:23.9 – 0:29.7 | 716 – 890 | The rise | The camera rises from the top of the pipes page into the star chart. The page and the chart lie on one sheet of vellum, so nothing moves but the camera. It sets out slowly, while the page is still coming up through the rose, gathers pace for nearly two and a half seconds, and takes nearly three to come to rest on the chart, on a note of the music. The sky is already there. The face from the star wheel, the sun and the moon lie on the chart, and twelve zodiac medallions are turning in a ring round them. They come down into the frame with the chart. | f78r, f68r, f70v to f73v | |
-| 9 | 0:29.3 – 0:36 | 878 – 1080 | Title | As the camera comes to rest, the face, the sun and the moon lift away and the stars in the middle fade. The ring keeps turning. The title is then written on the page by hand, stroke by stroke, both lines at once: "Shekhinah" and, under it in a smaller and quicker hand, "The Divine Feminine", from 0:29.8 to 0:33.4. The ink is darker while it is wet. The finished title holds for 2.6 seconds, to the end. | Lettering in Voynich English, the film's own font | The music dies away from 0:33 |
+| 1 | 0:00 – 0:03.5 | 0 – 106 | The page and its title | The film opens already pushing toward a plant page, writing and all. The writing fades from the top left, and the plant lifts off the vellum in one piece, leans aside and sways in a slow breeze. Where the writing was, a pen writes "The Voynich Manuscript" in three lines, from 0:00.3 to 0:03.1. The tail of the last "h" goes behind one of the flowers. | f9v; lettering in Voynich English, the film's own font | Music from the first frame |
+| 2 | 0:03.5 – 0:06.0 | 106 – 180 | Into the field | The page dissolves slowly, with its title, into a wide field of plants, seen from above and far back. The title can still be read for the first second of this. The field is already there, every plant standing in the ground, and the camera is already on its way in. | f9v, and the pages of the field | |
+| 3 | 0:06.0 – 0:09.2 | 180 – 276 | The field | The camera comes down into the field at a walking pace, among the plants, toward the one with the great round leaf, and into the leaf. Only the last five frames hold nothing but its green. | f2v and twenty-five more (listed below) | |
+| 4 | 0:09.2 – 0:12.0 | 276 – 360 | Bath 1: the pool | The camera goes on through the green at the same pace. The green clears in a third of a second, the pool is on the far side, and the camera settles into a slow push toward it. Seven bathers drift in the water. At the top right a pen writes "The Mikveh", whole by 0:11.3. | f78r | Giggle, 0:09.9 to 0:11.4 |
+| 5 | 0:12.0 – 0:14.9 | 360 – 448 | Bath 2: the slide | The page comes up through the pool. The camera stands far enough back to hold it from margin to margin, and follows the green chute slowly down to the pool at its foot, a little slower as it arrives. | f75r | Giggle, 0:13.2 to 0:14.7 |
+| 6 | 0:14.9 – 0:17.9 | 448 – 536 | Bath 3: the crowned women | It comes up through the slide. The green pool at the foot of the page, with eleven women in it and round it, most of them crowned. The camera travels along them. Over them a pen writes "The sacred wedding", whole by 0:16.9. | f82r | Giggle, 0:15.5 to 0:16.6 |
+| 7 | 0:17.9 – 0:22.3 | 536 – 670 | The rose | The Rosettes foldout, which comes up through the crowned women. The camera closes slowly on the roundel with thirteen blue rays, and its star turns. It is alone for three seconds. Then, from 0:20.9, the pipes page comes up through it: a dissolve of a second and a half, done on the chime at 0:22.3. The camera and the star keep going under it. | Rosettes foldout | |
+| 8 | 0:20.9 – 0:26.7 | 626 – 800 | The rise | The camera rises from the top of the pipes page into the star chart. The page and the chart lie on one sheet of vellum, so nothing moves but the camera. It sets out slowly, while the page is still coming up through the rose, gathers pace for nearly two and a half seconds, and takes nearly three to come to rest on the chart, on a note of the music. The sky is already there. The face from the star wheel, the sun and the moon lie on the chart, and twelve zodiac medallions are turning in a ring round them. They come down into the frame with the chart. | f78r, f68r, f70v to f73v | |
+| 9 | 0:26.3 – 0:33 | 788 – 990 | Title | As the camera comes to rest, the face, the sun and the moon lift away and the stars in the middle fade. The ring keeps turning. The title is then written on the page by hand, stroke by stroke, both lines at once: "Shekhinah" and, under it in a smaller and quicker hand, "The Divine Feminine", from 0:26.8 to 0:30.4. The ink is darker while it is wet. The finished title holds for 2.6 seconds, to the end. | Lettering in Voynich English, the film's own font | The music dies away from 0:30 |
 
 Shots 4 to 7 fade into one another. Each of the last three comes up through
 the one before it over 0.8 seconds (24 frames). The time it is given in the
@@ -47,18 +47,20 @@ plants), f46v, f47v, f55v, f56r, f56v, f87v, f93r and f96r.
 - Where the camera travels across a page, the picture is smeared a little
   along the way it travels, as the open shutter of a film camera would smear
   it. This keeps a pan from flickering.
-- The shots change on notes of the music: the chimes at 12.19, 15.00, 17.93
-  and 20.88 seconds. A fade between two bath shots is half done on its
+- The shots change on notes of the music: the chimes at 9.19, 12.00, 14.93
+  and 17.88 seconds. A fade between two bath shots is half done on its
   chime. The rose has given way to the pipes page by the chime
-  at 25.30. The camera comes to rest on the chart on a note at 29.68,
+  at 22.30. The camera comes to rest on the chart on a note at 26.68,
   where the music swells. The last title is written through the swell and is
-  whole at 33.4, as the track falls quiet.
-- The titles are written, not set. Each letter appears along the way the pen
-  goes through it, in the order of its strokes, and the pen is carried
-  through the air from one stroke to the next. The lines of the first title
+  whole at 30.4, as the track falls quiet.
+- The titles, and the names of two of the baths, are written, not set. Each
+  letter appears along the way the pen goes through it, in the order of its
+  strokes, and the pen is carried through the air from one stroke to the
+  next. The lines of the first title
   begin one after another and overlap; the two of the last are written at
-  the same time, as if by two pens. The writing lies on the page and stays
-  where it is put.
+  the same time, as if by two pens. The words of the two names overlap as the
+  first title does. The writing lies on the page and stays where it is put:
+  where the camera travels, it passes with the page.
 - The field does not grow. It is whole from the first frame it is seen in:
   about six hundred plants on a ground of green wash, as far as a pale
   horizon. The camera sets out above it and far back, and comes down among
@@ -341,6 +343,29 @@ And these on 21 December 2026, after seeing the tenth cut:
     was. Three seconds of the music are heard twice, under the field, so that
     every later chime still falls on its picture. This replaces the length
     in 26.
+
+And these on the same day, after seeing the eleventh cut:
+
+41. **The first title.** "The intro isn't bad, but it shouldn't be blue and
+    bring "Manuscript' up and slightly to the right so it looks like it fits
+    better." All of it is in the brown ink of the title at the end.
+    "Manuscript" stands 53 pixels higher and 37 to the right, close under
+    "Voynich" and beside the flower.
+42. **Length.** "Instead of 6 seconds it should take 4 and cut a bit from the
+    the start of the garden scene to keep it 33 seconds." The page begins to
+    give way to the field two seconds sooner, and the title is written in
+    2.9 seconds, where it took four. The camera's first second in the field is
+    left out; the rest of its way is as it was, at the same pace. The film is
+    33 seconds again and the music is heard once through, as in the tenth cut.
+    This replaces 40, and the times in 38.
+43. **The names of two baths.** "On the top right for the first scene after
+    the garden, with the handwriting effect make it say 'The Mikveh', on the
+    part I circled "The sacred wedding"". The part circled is the bare vellum
+    between the raised hand and the falling water over the crowned women.
+    Both names are written in the film's font and ink, and are spelled and
+    capitalised as the owner typed them. Each can be read whole for about a
+    second before its page gives way. For the second, the camera stands six
+    scan pixels higher than it did.
 
 ## Sound
 

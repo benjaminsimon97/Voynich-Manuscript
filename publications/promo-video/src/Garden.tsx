@@ -9,23 +9,23 @@ import {
   useCurrentFrame,
 } from "remotion";
 import garden from "./garden.manifest.json";
-import { Handwritten } from "./Handwriting";
+import { Handwritten, type Writing } from "./Handwriting";
 import plates from "./plate.manifest.json";
 import { FPS, HEIGHT, SCENES, WIDTH } from "./timing";
 
 // The garden: a page, then a field. Frames count from the start of the scene.
-//   0 - 166  The page: a real page (f9v). The writing on it fades, and its
+//   0 - 106  The page: a real page (f9v). The writing on it fades, and its
 //            plant lifts off the vellum and leans aside, as if a breeze had
 //            taken it. In the room they leave, a pen writes the film's
-//            title, which is whole by frame 138.
-// 166 - 240  The page dissolves slowly into a wide field of plants, seen from
+//            title, which is whole by frame 94.
+// 106 - 180  The page dissolves slowly into a wide field of plants, seen from
 //            above. The field is already there, every plant standing in the
 //            ground, and the camera is already on its way in.
-// 240 - 366  The camera comes down into the field at a walking pace, among
+// 180 - 276  The camera comes down into the field at a walking pace, among
 //            the plants, toward the one with the great round leaf and into
 //            the leaf itself. Only the last frames hold nothing but green.
-const PAGE_HOLDS = 166;
-const PAGE_ENDS = 240;
+const PAGE_HOLDS = 106;
+const PAGE_ENDS = 180;
 const TRAVEL_STARTS = PAGE_HOLDS;
 export const GARDEN_ENDS = SCENES[0].to - SCENES[0].from;
 
@@ -79,47 +79,18 @@ export const Vignette: React.FC = () => (
 // ---------------------------------------------------------------------------
 
 // The title that opens the film, in the place the page's own writing had: down
-// the left of the page and round the plant, as the writing went. For each
-// line, which one it is in the title's manifest, where it begins and stands
-// in the frame, how large it is, the frames it is written in and the ink of
-// its first letter. The lines overlap in time, each begun while the one above
-// it is being finished.
-const DRIES = 10; // frames a stroke takes to dry
-const INK = { ink: "rgb(58, 40, 24)", wet: "rgb(22, 13, 6)" };
-// The two great words begin in the blue of the flowers.
-const BLUE = { ink: "rgb(38, 66, 112)", wet: "rgb(18, 34, 68)" };
-const TITLE = [
-  { line: 2, left: 180, foot: 230, size: 180, from: 18, to: 52, initial: INK },
-  {
-    line: 3,
-    left: 180,
-    foot: 492,
-    size: 325,
-    from: 34,
-    to: 118,
-    initial: BLUE,
-  },
-  {
-    line: 4,
-    left: 185,
-    foot: 757,
-    size: 153,
-    from: 54,
-    to: 138,
-    initial: BLUE,
-  },
+// the left of the page and round the plant, as the writing went. The lines
+// overlap in time, each begun while the one above it is being finished.
+const TITLE: Writing[] = [
+  { line: 2, left: 180, foot: 230, size: 180, from: 8, to: 34 },
+  { line: 3, left: 180, foot: 492, size: 325, from: 18, to: 82 },
+  { line: 4, left: 222, foot: 704, size: 153, from: 30, to: 94 },
 ];
 
 const OpeningTitle: React.FC<{ frame: number }> = ({ frame }) => (
   <AbsoluteFill style={{ mixBlendMode: "multiply" }}>
-    {TITLE.map(({ from, to, ...line }) => (
-      <Handwritten
-        key={line.line}
-        {...line}
-        {...INK}
-        written={(frame - from) / (to - from)}
-        dries={DRIES / (to - from)}
-      />
+    {TITLE.map((line) => (
+      <Handwritten key={line.line} frame={frame} {...line} />
     ))}
   </AbsoluteFill>
 );
@@ -127,11 +98,11 @@ const OpeningTitle: React.FC<{ frame: number }> = ({ frame }) => (
 // The page's own writing fades from the top left to the bottom right, the
 // way the pen comes after it. The edge of the fading is this wide, as a
 // share of the way across the page.
-const FADES = [2, 78];
+const FADES = [0, 54];
 const FADING = 45;
 // Where the plant is when it has leant aside: how far to the right and down,
 // and how much smaller. It turns by itself as it goes, in one piece.
-const ASIDE = { right: 50, down: 25, scale: 0.92, by: [14, 104] };
+const ASIDE = { right: 50, down: 25, scale: 0.92, by: [6, 78] };
 
 const Page: React.FC<{ frame: number }> = ({ frame }) => {
   const plate = plates.page_f9v;
@@ -152,8 +123,8 @@ const Page: React.FC<{ frame: number }> = ({ frame }) => {
   const footDown =
     (whole.box[3] - close.box[1]) / (close.box[3] - close.box[1]);
 
-  const push = interpolate(frame, [0, PAGE_ENDS], [1, 1.05]);
-  const lift = interpolate(frame, [12, 76], [0, 1], {
+  const push = interpolate(frame, [0, PAGE_ENDS], [1, 1.04]);
+  const lift = interpolate(frame, [6, 60], [0, 1], {
     ...CLAMP,
     easing: Easing.inOut(Easing.cubic),
   });
@@ -239,8 +210,11 @@ const FOCAL = 1100; // a plant this far from the camera shows at its own size
 
 // The camera flies straight at the great leaf, from above the field and far
 // back, at a walking pace that quickens a little. It never slows down, so
-// the leaf fills the frame only for the last moments.
-const LENGTH = GARDEN_ENDS - TRAVEL_STARTS;
+// the leaf fills the frame only for the last moments. The film leaves out the
+// first second of the way, so the camera is already moving on it when the
+// field begins to show.
+const LEFT_OUT = 30;
+const LENGTH = GARDEN_ENDS - TRAVEL_STARTS + LEFT_OUT;
 const FAR = 3300; // how far from the leaf the camera sets out
 const INSIDE = 226; // this close, the frame lies wholly inside the leaf
 const IN_BY = 2; // frames before the end at which the camera is that close
@@ -866,7 +840,9 @@ export const Garden: React.FC = () => {
   });
   return (
     <AbsoluteFill style={{ backgroundColor: "#d6c7b2" }}>
-      {frame >= TRAVEL_STARTS ? <Grove frame={frame - TRAVEL_STARTS} /> : null}
+      {frame >= TRAVEL_STARTS ? (
+        <Grove frame={frame - TRAVEL_STARTS + LEFT_OUT} />
+      ) : null}
       {page > 0 ? (
         <AbsoluteFill style={{ opacity: page }}>
           <Page frame={frame} />

@@ -78,7 +78,9 @@ pen goes after both.
 ## In the film
 
 The film has two titles in this font: "The Voynich Manuscript" at the start and
-"Shekhinah: The Divine Feminine" at the end. It does not set them as type. It
+"Shekhinah: The Divine Feminine" at the end. It also writes the names "The
+Mikveh" and "The sacred wedding" over two of its baths. It does not set them as
+type. It
 writes them by hand, along the same pen paths the font is built from.
 `../scripts/build_title.py` sets their lines with the font and writes out, for
 each letter, its outline and the way the pen went through it. `../src/Handwriting.tsx` lays the ink down along

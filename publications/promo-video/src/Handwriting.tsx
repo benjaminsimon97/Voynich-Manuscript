@@ -2,9 +2,10 @@ import React, { useMemo } from "react";
 import title from "./title.manifest.json";
 import { HEIGHT, WIDTH } from "./timing";
 
-// The film's titles, written on the page by hand.
+// What the film writes on its pages by hand: its two titles, and the names
+// of two of the baths.
 //
-// scripts/build_title.py gives, for each letter of a title, its outline in
+// scripts/build_title.py gives, for each letter of a line, its outline in
 // the font and the way the pen went through it: stroke by stroke, the points
 // its middle passed and how hard it was pressed at each. The ink of a letter
 // is its outline. What shows of it at any moment is the part the nib has
@@ -196,39 +197,41 @@ const covered = (stroke: Stroke, written: number, angle: number): string => {
   );
 };
 
-// How much darker wet ink is: the share of `wet` laid over the ink's own
+// The ink of everything the film writes, and the same ink while it is wet.
+const INK = "rgb(58, 40, 24)";
+const WET_INK = "rgb(22, 13, 6)";
+// How much darker wet ink is: the share of WET_INK laid over the ink's own
 // colour on a stroke the pen is still writing.
 const WET = 0.6;
+// A stroke is wet for this many frames after the pen leaves it.
+const DRIES = 10;
 
-// One line of a title. `line` is its place in LINES of scripts/build_title.py.
-// `written` is how much of the line's time has gone
-// by: 0 before the pen is set down, 1 when it is lifted for the last time,
-// and more after that, while the last strokes dry. `dries` is how long a
-// stroke takes to dry, as a share of the line's time. `foot` is how far down
-// the frame the line the letters stand on lies, and `size` the height of the
-// type. The line stands in the middle of the frame unless `left` says where
-// it begins. `initial` gives its first letter inks of its own.
-export const Handwritten: React.FC<{
+// One line of writing. `line` is its place in LINES of scripts/build_title.py.
+// It is written between the frames `from` and `to`, and its last strokes dry
+// after that. `foot` is how far down the line the letters stand on lies, and
+// `size` the height of the type. The line stands in the middle of the frame
+// unless `left` says where it begins.
+export type Writing = {
   line: number;
-  written: number;
-  dries: number;
+  from: number;
+  to: number;
   foot: number;
   size: number;
-  ink: string;
-  wet: string;
   left?: number;
-  initial?: { ink: string; wet: string };
-}> = ({
+};
+export const Handwritten: React.FC<Writing & { frame: number }> = ({
   line,
-  written,
-  dries,
+  frame,
+  from,
+  to,
   foot,
   size,
-  ink,
-  wet,
   left = WIDTH / 2 - (LINES[line].advance * size) / title.unitsPerEm / 2,
-  initial = { ink, wet },
 }) => {
+  // How much of the line's time has gone by: 0 before the pen is set down, 1
+  // when it is lifted for the last time, and more after that.
+  const written = (frame - from) / (to - from);
+  const dries = DRIES / (to - from);
   const planned = useMemo(() => plan(LINES[line]), [line]);
   const perUnit = size / title.unitsPerEm;
   return (
@@ -245,11 +248,10 @@ export const Handwritten: React.FC<{
           const { glyph, strokes } = letter;
           const angle = glyph.nibAngle;
           const pen = `pen-${line}-${place}`;
-          const inks = place === 0 ? initial : { ink, wet };
           return (
             <g key={place} transform={`translate(${glyph.x} ${glyph.y})`}>
               {written >= letter.to ? (
-                <path d={glyph.outline} fill={inks.ink} />
+                <path d={glyph.outline} fill={INK} />
               ) : (
                 <>
                   <clipPath id={pen}>
@@ -261,7 +263,7 @@ export const Handwritten: React.FC<{
                   </clipPath>
                   <path
                     d={glyph.outline}
-                    fill={inks.ink}
+                    fill={INK}
                     clipPath={`url(#${pen})`}
                   />
                 </>
@@ -279,7 +281,7 @@ export const Handwritten: React.FC<{
                     </clipPath>
                     <path
                       d={glyph.outline}
-                      fill={inks.wet}
+                      fill={WET_INK}
                       opacity={WET * (1 - Math.max(0, dry))}
                       clipPath={`url(#${pen}-${order})`}
                     />

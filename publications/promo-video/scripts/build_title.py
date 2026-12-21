@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Write out the film's two titles as the pen wrote them.
+"""Write out the film's titles as the pen wrote them.
 
-The titles are lettered in Voynich English (font/). The film does not set them
+Its two titles and the names of two of its baths are lettered in Voynich English (font/). The film does not set them
 as type: it writes them on the page, stroke by stroke. For that it needs two
 things for every letter of a title: the letter's outline, as the font holds
 it, and the way the pen went through it (font/letters.py and font/pen.py,
@@ -41,6 +41,7 @@ MANIFEST = PROJECT / "src" / "title.manifest.json"
 LINES = [
     "Shekhinah", "The Divine Feminine",  # the title that ends the film (src/Sky.tsx)
     "The", "Voynich", "Manuscript",      # the one that opens it (src/Garden.tsx)
+    "Mikveh", "sacred", "wedding",       # with "The", the names of two baths (src/Baths.tsx)
 ]
 
 

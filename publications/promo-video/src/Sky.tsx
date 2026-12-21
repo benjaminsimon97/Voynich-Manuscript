@@ -35,9 +35,6 @@ import { HEIGHT, WIDTH } from "./timing";
 // The title is lettered in Voynich English, the film's own font: English
 // letters drawn in the manuscript's hand (font/README.md). Handwriting.tsx
 // writes it along the way the font's pen went.
-const INK = "rgb(58, 40, 24)";
-// The same ink while it is wet.
-const WET_INK = "rgb(22, 13, 6)";
 const SHADOW = "70, 48, 20";
 
 const CLAMP = {
@@ -242,9 +239,7 @@ const EARLY = 12;
 // at once, as if by two pens: the name and, in a smaller, quicker hand, the
 // line under it. They begin together and end together, 3.6 seconds later,
 // which is 2.6 seconds before the film ends.
-const WRITES = [16, 124];
-// A stroke is wet for this many frames after the pen leaves it.
-const DRIES = 10;
+const WRITES = { from: 16, to: 124 };
 
 // The title lies on the page. `place` is how the page is seen on this frame
 // against how it is seen on the last: the camera is still coming a very
@@ -252,29 +247,18 @@ const DRIES = 10;
 const Title: React.FC<{ frame: number; place: string }> = ({
   frame,
   place,
-}) => {
-  const [from, to] = WRITES;
-  const pen = {
-    written: interpolate(frame, [from, to], [0, 1], {
-      extrapolateLeft: "clamp",
-    }),
-    dries: DRIES / (to - from),
-    ink: INK,
-    wet: WET_INK,
-  };
-  return (
-    <AbsoluteFill
-      style={{
-        transform: place,
-        // The vellum is a little paler close round the ink.
-        filter: "drop-shadow(0 0 9px rgba(250, 240, 215, 0.9))",
-      }}
-    >
-      <Handwritten line={0} foot={548} size={212} {...pen} />
-      <Handwritten line={1} foot={696} size={92} {...pen} />
-    </AbsoluteFill>
-  );
-};
+}) => (
+  <AbsoluteFill
+    style={{
+      transform: place,
+      // The vellum is a little paler close round the ink.
+      filter: "drop-shadow(0 0 9px rgba(250, 240, 215, 0.9))",
+    }}
+  >
+    <Handwritten line={0} frame={frame} foot={548} size={212} {...WRITES} />
+    <Handwritten line={1} frame={frame} foot={696} size={92} {...WRITES} />
+  </AbsoluteFill>
+);
 
 // ---------------------------------------------------------------------------
 
