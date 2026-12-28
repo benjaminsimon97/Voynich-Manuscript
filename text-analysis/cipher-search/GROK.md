@@ -19,7 +19,7 @@ python search.py selftest
 ```
 
 `selftest` hides real messages with known answers in Voynich-like writing and runs the full
-filter on them. It must end with **"The filter WORKS"**. It takes about an hour on four cores.
+filter on them. It must end with **"The filter WORKS"**. It takes one to two hours on four cores.
 If it fails, stop and tell Ben. Do not change the filter to make it pass. Everything else
 is meaningless if the filter does not work.
 
@@ -34,6 +34,11 @@ nohup python search.py run --hours 24 > results/run.log 2>&1 &
 Use `tmux` or `nohup` so that it survives a closed terminal. It saves every result the moment
 it has it, so you can stop it (Ctrl-C or `kill`) and start it again at any time and nothing is
 lost or repeated. Start it again whenever it stops.
+
+On four cores the trial run managed about 400 screens an hour, fewer when it is busy with full
+examinations. The whole fixed list would take months, so it runs simplest first and a few days
+already cover the plainest readers in every language. More cores help in proportion: use
+`--workers` equal to the number of cores.
 
 The search works through a fixed list from simplest to most complicated. Every item is a
 *reader* (how the writing is cut into signs: one letter, groups of letters, half-words, whole
@@ -68,7 +73,26 @@ failures down as carefully as the successes. A week of honest failures is a real
 
 Commit `results/` and your notes now and then so that nothing is lost.
 
-## 4. Add new ideas
+## 4. First jobs, before or alongside the search
+
+The self-test reports one **blind spot** (marked `gap`), and the kit has one thin place. Both
+are weaknesses of the kit, not of the manuscript, and fixing them is the most useful work you
+can do early:
+
+1. **Half-word ciphers with flat tables** (`pairs-judeo-arabic`). The key search gets stuck
+   short of the true key. You may improve the search moves in `anneal()` in `engine.py`, or
+   add smarter starting keys. You may not change how keys are scored (`stream_bits`,
+   `channel_bits`, `Model`).
+2. **Thin Latin and Italian samples.** The Naibbe cipher of Latin passed only after more Latin
+   was added: with charters alone, Judeo-Arabic scored nearly as well as Latin. Italian has
+   only 14,000 words. Add more medieval prose through `languages/fetch.py`, but never Pliny's
+   *Natural History* (the hidden Naibbe text) or the files used for the `test-` samples.
+
+After either change, raise `VERSION` in `search.py`, run the full `selftest` again, and record
+the before and after in `results/LOG.md`. A change counts only if every case that should pass
+still passes and every case that should fail still fails.
+
+## 5. Add new ideas
 
 You are encouraged to add cipher ideas. Put each in a new file in `ideas/` (see
 `ideas/README.md` and `ideas/example.py`). Good ideas are ones a scribe of the early 1400s
@@ -87,11 +111,12 @@ Before the search uses an idea, prove it can see a message:
 `python search.py examine '{"units": "your-name"}' hebrew --source verbose-hebrew`. If that
 is "blind", the idea cannot find a message even when there is one.
 
-## 5. Rules you must not break
+## 6. Rules you must not break
 
-1. **Never change the filter to let something through.** That means `judge.py`, `engine.py`,
-   the limits at the top of `judge.py`, the page split in `texts.py`, and `PROMISING` in
-   `search.py`. If you think one is wrong, write why in `results/LOG.md` and ask Ben. If Ben
+1. **Never change the filter to let something through.** That means `judge.py` and its limits,
+   the scoring in `engine.py` (`Model`, `stream_bits`, `channel_bits`), the page split and the
+   fakes in `texts.py`, `controls.py`, and `PROMISING` in `search.py`. Section 4 says what you
+   may improve. If you think one is wrong, write why in `results/LOG.md` and ask Ben. If Ben
    agrees to a change, raise `VERSION` in `search.py`, run `selftest` again, and start new
    result files, because old and new scores cannot be compared.
 2. **Never open the sealed pages yourself.** A fifth of the manuscript (the "lock" part) is
@@ -100,8 +125,9 @@ is "blind", the idea cannot find a message even when there is one.
 3. **Never edit or delete a line in `results/*.jsonl`.** Only the program writes there.
 4. **Count everything.** When you report a result, say how many readers and languages were
    tried in all. With hundreds of thousands of tries, something always looks good by luck.
-5. **Words are not evidence.** Finding real Hebrew or Aramaic words in a decoding proves
-   nothing on its own. The earlier test in `interpretation/zohar-key-search/` showed that
+5. **Words you spot are not evidence.** Finding real Hebrew or Aramaic words in a decoding by
+   eye proves nothing on its own. The examination counts words too, but against the same count
+   in fakes and in other languages. The earlier test in `interpretation/zohar-key-search/` ([pull request 1](https://github.com/benjaminsimon97/Voynich-Manuscript/pull/1)) showed that
    scrambled Voynich text "contains" Hebrew words almost as often as the real one. Only the
    examination's tests count.
 6. **Do not let letters be rearranged freely inside words** (anagrams). That earlier test showed
@@ -111,7 +137,7 @@ is "blind", the idea cannot find a message even when there is one.
 8. **Report honestly.** If a run finds nothing, say so plainly. Do not describe a progress of
    0.2 as "promising". The filter sets what counts.
 
-## 6. What the examination checks
+## 7. What the examination checks
 
 All of these must pass before the sealed pages are opened, each against the same tests on
 six fakes and on a plant:
@@ -121,10 +147,10 @@ six fakes and on a plant:
 | beats the fakes | progress 0.5 or more (0.6 for a mixture), and well above the luckiest fake |
 | same key twice | keys learned separately on the two halves agree, about as much as for the plant |
 | word order matters | mixing up the words loses a good part of what the plant loses. Real sentences have order; word lists and chance do not |
-| right language | the language fits better than every other language and than itself read backwards, by 0.05 bits per sign and by more than the other languages differ among themselves. With many signs, any language can take up some of the writing's patterns, so this test does much of the work |
+| right language | more of the decoded text falls in real words of 4+ letters, in order, than chance gives for that language (measured on fakes), and by a margin of 5% of the letters over the best key into any other language and over the luckiest fake. Bits alone cannot do this: with hundreds of signs, a key into any language takes up much of the writing's pattern. The self-test showed it on the Naibbe cipher, where Judeo-Arabic predicted the Latin cipher text as well as Latin did |
 | sealed pages | the key works just as well on pages nothing has ever touched |
 
-## 7. If something passes
+## 8. If something passes
 
 The run prints `*** A CANDIDATE ***`. Then:
 
@@ -137,7 +163,7 @@ The run prints `*** A CANDIDATE ***`. Then:
 5. Tell Ben. A candidate is only a decipherment once a reader of that language can follow
    whole sentences of the decoded text, on pages that were not used to find the key.
 
-## 8. What this search can and cannot show
+## 9. What this search can and cannot show
 
 It can show that a reader and a language together turn the writing into something that behaves
 like a real hidden message, under tests that real hidden messages pass and chance does not.

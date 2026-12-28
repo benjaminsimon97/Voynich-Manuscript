@@ -195,17 +195,21 @@ SELF = [  # (source, reader, language, should it pass?)  None = a known blind sp
 
 
 def selftest(args):
-    jobs = [({**readers.DEFAULT, **r}, lang, src) for src, r, lang, _ in SELF]
+    chosen = [row for row in SELF if not args.only or row[0] in args.only.split(",")]
+    jobs = [({**readers.DEFAULT, **r}, lang, src) for src, r, lang, _ in chosen]
     good = True
     with Pool(args.workers, initializer=quiet) as pool:
-        for (src, _, _, expect), row in zip(SELF, pool.imap(exam_job, jobs)):
-            ok = (row["verdict"] == "CANDIDATE") == bool(expect)
+        for (src, _, _, expect), row in zip(chosen, pool.imap(exam_job, jobs)):
+            ok = (row["verdict"] == "CANDIDATE") == bool(expect) and expect is not None
             good &= ok or expect is None
             row["expected"] = {True: "pass", False: "fail", None: "blind spot"}[expect]
             write(SELFTEST, {**row, "verdict_ok": ok})
-            mark = "ok " if ok else "gap" if expect is None else "BAD"
+            mark = "gap" if expect is None else "ok " if ok else "BAD"
             print(f"{mark} {src:22} {row['language']:16} {row['verdict']:9} progress {row.get('progress')}  "
                   f"{row.get('passed', {})}", flush=True)
+    if args.only:
+        print("\nPartial self-test: run it in full before searching.")
+        return
     write(SELFTEST, {"verdict": "pass" if good else "fail", "at": time.strftime("%Y-%m-%d %H:%M:%S"), "version": VERSION})
     print("\nThe filter " + ("WORKS: every known answer came out right." if good else "FAILED on a known answer. Fix that before searching."))
 
@@ -262,6 +266,7 @@ def main():
     r.set_defaults(go=run)
     s = sub.add_parser("selftest")
     s.add_argument("--workers", type=int, default=os.cpu_count())
+    s.add_argument("--only", default="", help="comma-separated sources, for a quick partial check")
     s.set_defaults(go=selftest)
     s = sub.add_parser("status")
     s.add_argument("--top", type=int, default=25)

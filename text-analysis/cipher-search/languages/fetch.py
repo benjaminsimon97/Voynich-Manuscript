@@ -43,7 +43,8 @@ SOURCES = {
     "judeo-arabic": [("sefaria", f"Guide for the Perplexed, Part 1.{a}-{a + 18}", "Judeo Arabic, Paris, 1856 [jrb]") for a in (1, 20, 39, 58)]
                     + [("sefaria", "Tafsir Rasag, Genesis", "Tafsir al-Torah bi-al-Arabiya, Paris, 1893")],
     "italian": [("zenodo-alto", "14718897/HTRomance-Project/medieval-italian-v1.0.5.zip", "model")],
-    "latin": [("zenodo-conll", "3633614/LLCT2, version 1.2.conll", ""), ("zenodo-text", "3360392/D184MB.zip", "D184MB/226.txt")],
+    "latin": [("zenodo-conll", "3633614/LLCT2, version 1.2.conll", ""), ("zenodo-text", "3360392/D184MB.zip", "D184MB/226.txt"),
+              ("zenodo-text", "3360392/D184MB.zip", "D184MB/231.txt"), ("zenodo-text", "3360392/D184MB.zip", "D184MB/237.txt")],
     # held out: other authors, never used in a model, only to make test ciphers
     "test-hebrew": [("file", "inputs/languages/kuzari-part-3.txt", "")],
     "test-aramaic": [("sefaria", "Gittin 67b-77b", "Wikisource Talmud Bavli")],

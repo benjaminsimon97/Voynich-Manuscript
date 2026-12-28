@@ -25,10 +25,35 @@ PROGRESS = 0.5                  # on the check half, and again on the sealed pag
 MIX_EXTRA = 0.1                 # a mixture of languages has more ways to be lucky
 AGREE = 0.6                     # share of the plant's agreement between two separately found keys
 ORDER = 0.4                     # share of the plant's loss when words (or signs) are put in random order
-LEAD = 0.05                     # bits per sign by which the language must beat every other language, and by more
-                                # than the best other language beats the middle one
+LEAD = 0.05                     # share of decoded letters in known words, above each language's own chance level,
+                                # by which the language must beat every other language and the luckiest fake
 SIGHT = 0.15                    # bits per sign by which the plant must beat the fakes, or the reader is blind
 COVER = 0.6                     # least share of the writing that the reader must account for
+
+
+@lru_cache(32)
+def vocabulary(language):
+    """Words of four letters or more that occur at least twice in the language's model texts."""
+    from collections import Counter
+    counts = Counter(texts.language_words(language))
+    return frozenset(w for w, c in counts.items() if c >= 2 and 4 <= len(w) <= 14)
+
+
+def cover(read, words, key, language):
+    """Share of the decoded letters that fall inside known words of 4+ letters, in order, never rearranged.
+
+    Spaces in the decoded text are ignored, so a key does not need to find the word breaks.
+    """
+    letters = texts.alphabet(language)
+    text = "".join(letters[key[u]] for u in read.stream(None, words=words) if 0 <= key[u] < len(letters))
+    vocab, best = vocabulary(language), [0] * (len(text) + 1)
+    for i in range(1, len(text) + 1):
+        b = best[i - 1]
+        for n in range(4, min(14, i) + 1):
+            if best[i - n] + n > b and text[i - n:i] in vocab:
+                b = best[i - n] + n
+        best[i] = b
+    return best[-1] / max(1, len(text))
 
 
 @lru_cache(64)
@@ -215,16 +240,37 @@ def examine(reader, language, source="voynich", seed=0, fakes=6):
             out.append(true - np.mean(mixed))
         return float(np.mean(out))
 
+    chance = {}
+
+    def baseline(name, backward, other, s):
+        """Known words that a key into this language finds in fakes, where there is no message."""
+        if (name, backward) not in chance:
+            got = []
+            for f in range(3, 5):
+                fake = reading(f"fake {f} of {source}", tag, True)
+                key, _ = learn(fake, "a", other, reader, steps_for(fake, 1500), s + f, 2, 30_000)
+                got.append(cover(fake, fake.words["b"], key, name))
+            chance[name, backward] = float(np.mean(got))
+        return chance[name, backward]
+
     def lead(read, r, s):
-        """How far the language is ahead of its best rival, each rival searched as hard as the language itself."""
-        scores = {}
+        """Known words beyond chance under the language's key, against the best other language's key.
+
+        Bits alone do not settle the language: with hundreds of signs a key into any language
+        takes up much of the writing's structure. Real words in order, beyond what the same
+        language finds in fakes, do settle it. Each language is measured against its own chance
+        level, because short words are far denser in some vocabularies than in others.
+        """
+        bits, words = {}, {}
         for name, backward in rivals(language):
             other = model(name, spaces, backward)
             key, base = learn(read, "a", other, reader, steps_for(read, 1500), s, restarts, 30_000)
-            scores[name + (" backwards" if backward else "")] = round(rate(read, read.words["b"], key, base, other), 3)
-        own = rate(read, read.words["b"], r["ka"], r["ca"], m)
-        ranked = sorted(scores.values(), reverse=True)
-        return own - ranked[0], ranked[0] - ranked[len(ranked) // 2], scores
+            label = name + (" backwards" if backward else "")
+            bits[label] = round(rate(read, read.words["b"], key, base, other), 3)
+            if not backward:
+                words[label] = round(cover(read, read.words["b"], key, name) - baseline(name, False, other, s + 100), 3)
+        own = cover(read, read.words["b"], r["ka"], language) - own_chance
+        return own, own - max(words.values()), bits, words
 
     mine, top = study(real, seed), study(plant, seed + 10)
     luck = [study(reading(f"fake {f} of {source}", tag), seed + 20 + f) for f in range(3, 3 + fakes)]
@@ -240,13 +286,17 @@ def examine(reader, language, source="voynich", seed=0, fakes=6):
     if span < SIGHT:
         return {**out, "verdict": "blind", "passed": {}}
     out["order"], out["plant_order"] = round(order(real, mine), 4), round(order(plant, top), 4)
-    own, spread, out["rivals"] = lead(real, mine, seed + 60)
-    out["lead"], out["rival_spread"] = round(own, 3), round(spread, 3)
-    out["plant_lead"] = round(lead(plant, top, seed + 70)[0], 3)
+    luck_words = [cover(reading(f"fake {f} of {source}", tag, True), reading(f"fake {f} of {source}", tag, True).words["b"], r["ka"], language)
+                  for f, r in zip(range(3, 3 + fakes), luck)]
+    own_chance = float(np.mean(luck_words))
+    out["fake_words"] = round(max(luck_words) - own_chance, 3)
+    out["words"], out["lead"], out["rival_bits"], out["rival_words"] = lead(real, mine, seed + 60)
+    out["plant_words"], out["plant_lead"] = (round(x, 3) for x in lead(plant, top, seed + 70)[:2])
+    out["words"], out["lead"] = round(out["words"], 3), round(out["lead"], 3)
     passed = {"beats the fakes": out["progress"] >= need and out["progress"] > out["luckiest_fake"] + 0.1,
               "same key twice": out["agree"] >= AGREE * out["plant_agree"] and out["agree"] > out["fake_agree"],
               "word order matters": out["order"] > 0 and out["order"] >= ORDER * out["plant_order"],
-              "right language": out["lead"] >= max(LEAD, out["rival_spread"])}
+              "right language": out["lead"] >= LEAD and out["words"] >= out["fake_words"] + LEAD}
     out["passed"] = passed
     if not all(passed.values()):
         return {**out, "verdict": "fails"}
