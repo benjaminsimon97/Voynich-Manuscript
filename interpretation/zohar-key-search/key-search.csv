@@ -1,0 +1,91 @@
+text,read_as,rule,direction,key_words,held_out_words,coverage,fit_bits,held_out_bits,held_out_words_found,pairs_found,pairs_found_shuffled,true_key_recovered,next_best_runs_agree
+"Zohar, Emor, enciphered",Zohar (Aramaic with Hebrew),in order,left to right,9860,9753,1.0,3.741,3.744,0.861,0.3593,0.0871,1.0,1.0
+"Zohar, Emor, enciphered",Recanati (Hebrew),in order,left to right,9860,9753,1.0,4.22,4.2,0.603,0.1339,0.0205,1.0,1.0
+"Zohar, Emor, enciphered",Broad mix (Aramaic and Hebrew),in order,left to right,9860,9753,1.0,3.796,3.791,0.895,0.3836,0.0961,1.0,1.0
+"Recanati, enciphered",Zohar (Aramaic with Hebrew),in order,left to right,9108,9010,1.0,4.534,4.57,0.579,0.1558,0.0286,1.0,1.0
+"Recanati, enciphered",Recanati (Hebrew),in order,left to right,9108,9010,1.0,4.039,4.054,0.661,0.1764,0.03,1.0,1.0
+"Recanati, enciphered",Broad mix (Aramaic and Hebrew),in order,left to right,9108,9010,1.0,4.19,4.218,0.803,0.2846,0.0551,1.0,1.0
+"Talmud Gittin, enciphered",Zohar (Aramaic with Hebrew),in order,left to right,4379,4250,1.0,4.559,4.563,0.433,0.117,0.0355,0.982,1.0
+"Talmud Gittin, enciphered",Recanati (Hebrew),in order,left to right,4379,4250,1.0,4.574,4.574,0.38,0.0826,0.0175,1.0,1.0
+"Talmud Gittin, enciphered",Broad mix (Aramaic and Hebrew),in order,left to right,4379,4250,1.0,4.382,4.386,0.553,0.1443,0.0479,1.0,1.0
+"Latin, enciphered",Zohar (Aramaic with Hebrew),in order,left to right,8670,8644,1.0,5.573,5.549,0.015,0.0,0.0001,,0.642
+"Latin, enciphered",Zohar (Aramaic with Hebrew),in order,right to left,8670,8644,1.0,5.709,5.711,0.027,0.0002,0.0006,,0.445
+"Latin, enciphered",Recanati (Hebrew),in order,left to right,8670,8644,1.0,5.423,5.449,0.007,0.0,0.0,,0.309
+"Latin, enciphered",Recanati (Hebrew),in order,right to left,8670,8644,1.0,5.48,5.496,0.008,0.0,0.0005,,0.579
+"Latin, enciphered",Broad mix (Aramaic and Hebrew),in order,left to right,8670,8644,1.0,5.303,5.297,0.011,0.0,0.0003,,0.485
+"Latin, enciphered",Broad mix (Aramaic and Hebrew),in order,right to left,8670,8644,1.0,5.415,5.409,0.029,0.0008,0.0029,,0.585
+"Voynich, all",Zohar (Aramaic with Hebrew),in order,left to right,16859,16301,0.976,4.709,4.705,0.063,0.0012,0.001,,0.324
+"Voynich, all",Zohar (Aramaic with Hebrew),in order,right to left,16859,16301,0.976,4.807,4.767,0.115,0.0042,0.0033,,0.466
+"Voynich, all",Recanati (Hebrew),in order,left to right,16859,16301,0.976,4.699,4.706,0.074,0.0007,0.0005,,0.689
+"Voynich, all",Recanati (Hebrew),in order,right to left,16859,16301,0.976,4.722,4.711,0.059,0.0006,0.0005,,0.368
+"Voynich, all",Broad mix (Aramaic and Hebrew),in order,left to right,16859,16301,0.976,4.602,4.618,0.13,0.0021,0.0028,,0.247
+"Voynich, all",Broad mix (Aramaic and Hebrew),in order,right to left,16859,16301,0.976,4.673,4.643,0.153,0.0063,0.0051,,0.352
+"Voynich, all, EVA characters",Zohar (Aramaic with Hebrew),in order,left to right,17238,16692,1.0,4.671,4.676,0.044,0.0007,0.0007,,0.423
+"Voynich, all, EVA characters",Zohar (Aramaic with Hebrew),in order,right to left,17238,16692,1.0,4.877,4.887,0.05,0.0014,0.0015,,0.228
+"Voynich, all, EVA characters",Recanati (Hebrew),in order,left to right,17238,16692,1.0,4.659,4.647,0.044,0.0001,0.0001,,0.414
+"Voynich, all, EVA characters",Recanati (Hebrew),in order,right to left,17238,16692,1.0,4.769,4.795,0.04,0.0001,0.0002,,0.367
+"Voynich, all, EVA characters",Broad mix (Aramaic and Hebrew),in order,left to right,17238,16692,1.0,4.565,4.581,0.121,0.0028,0.0032,,0.253
+"Voynich, all, EVA characters",Broad mix (Aramaic and Hebrew),in order,right to left,17238,16692,1.0,4.764,4.774,0.103,0.0011,0.0008,,0.204
+"Voynich, all, Takahashi",Zohar (Aramaic with Hebrew),in order,left to right,17332,15995,0.968,4.688,4.659,0.106,0.0017,0.0015,,0.171
+"Voynich, all, Takahashi",Zohar (Aramaic with Hebrew),in order,right to left,17332,15995,0.968,4.838,4.81,0.067,0.0011,0.0008,,0.411
+"Voynich, all, Takahashi",Recanati (Hebrew),in order,left to right,17332,15995,0.968,4.668,4.663,0.098,0.0001,0.0003,,0.475
+"Voynich, all, Takahashi",Recanati (Hebrew),in order,right to left,17332,15995,0.968,4.717,4.689,0.055,0.0006,0.0003,,0.249
+"Voynich, all, Takahashi",Broad mix (Aramaic and Hebrew),in order,left to right,17332,15995,0.968,4.613,4.589,0.136,0.0021,0.0018,,0.342
+"Voynich, all, Takahashi",Broad mix (Aramaic and Hebrew),in order,right to left,17332,15995,0.968,4.704,4.695,0.1,0.0031,0.0024,,0.153
+"Voynich, Currier A",Zohar (Aramaic with Hebrew),in order,left to right,5433,5072,0.968,4.693,4.691,0.088,0.0083,0.0076,,0.889
+"Voynich, Currier A",Zohar (Aramaic with Hebrew),in order,right to left,5433,5072,0.968,4.881,4.841,0.093,0.0065,0.0059,,0.593
+"Voynich, Currier A",Recanati (Hebrew),in order,left to right,5433,5072,0.968,4.66,4.638,0.109,0.0037,0.0035,,0.867
+"Voynich, Currier A",Recanati (Hebrew),in order,right to left,5433,5072,0.968,4.822,4.839,0.076,0.0016,0.0016,,0.296
+"Voynich, Currier A",Broad mix (Aramaic and Hebrew),in order,left to right,5433,5072,0.968,4.622,4.621,0.163,0.0077,0.0099,,0.693
+"Voynich, Currier A",Broad mix (Aramaic and Hebrew),in order,right to left,5433,5072,0.968,4.723,4.695,0.136,0.0059,0.0083,,0.416
+"Voynich, Currier B",Zohar (Aramaic with Hebrew),in order,left to right,10911,11282,0.983,4.571,4.597,0.068,0.0018,0.0013,,0.724
+"Voynich, Currier B",Zohar (Aramaic with Hebrew),in order,right to left,10911,11282,0.983,4.638,4.699,0.078,0.0035,0.003,,0.561
+"Voynich, Currier B",Recanati (Hebrew),in order,left to right,10911,11282,0.983,4.548,4.548,0.106,0.0006,0.0008,,0.857
+"Voynich, Currier B",Recanati (Hebrew),in order,right to left,10911,11282,0.983,4.607,4.646,0.053,0.0002,0.0002,,0.527
+"Voynich, Currier B",Broad mix (Aramaic and Hebrew),in order,left to right,10911,11282,0.983,4.487,4.49,0.122,0.002,0.0022,,0.314
+"Voynich, Currier B",Broad mix (Aramaic and Hebrew),in order,right to left,10911,11282,0.983,4.546,4.586,0.185,0.0049,0.0051,,0.503
+"Voynich, signs shuffled",Zohar (Aramaic with Hebrew),in order,left to right,16874,16279,0.975,5.193,5.191,0.077,0.0014,0.0011,,0.974
+"Voynich, signs shuffled",Zohar (Aramaic with Hebrew),in order,right to left,16874,16279,0.975,5.407,5.42,0.048,0.0011,0.0008,,0.901
+"Voynich, signs shuffled",Recanati (Hebrew),in order,left to right,16874,16279,0.975,5.263,5.262,0.034,0.0005,0.0004,,0.753
+"Voynich, signs shuffled",Recanati (Hebrew),in order,right to left,16874,16279,0.975,5.281,5.289,0.037,0.0006,0.0005,,0.546
+"Voynich, signs shuffled",Broad mix (Aramaic and Hebrew),in order,left to right,16874,16279,0.975,5.073,5.079,0.123,0.0014,0.0014,,0.983
+"Voynich, signs shuffled",Broad mix (Aramaic and Hebrew),in order,right to left,16874,16279,0.975,5.193,5.212,0.118,0.0025,0.0017,,0.788
+No-message generator,Zohar (Aramaic with Hebrew),in order,left to right,17994,17939,0.959,4.748,4.729,0.095,0.0004,0.0008,,0.62
+No-message generator,Zohar (Aramaic with Hebrew),in order,right to left,17994,17939,0.959,4.999,5.014,0.046,0.0044,0.0059,,0.695
+No-message generator,Recanati (Hebrew),in order,left to right,17994,17939,0.959,4.746,4.758,0.054,0.0007,0.0003,,0.334
+No-message generator,Recanati (Hebrew),in order,right to left,17994,17939,0.959,4.796,4.811,0.043,0.0013,0.0018,,0.48
+No-message generator,Broad mix (Aramaic and Hebrew),in order,left to right,17994,17939,0.959,4.581,4.563,0.136,0.0009,0.0011,,0.748
+No-message generator,Broad mix (Aramaic and Hebrew),in order,right to left,17994,17939,0.959,4.844,4.864,0.061,0.0022,0.0034,,0.105
+"Zohar, Emor, enciphered",Zohar (Aramaic with Hebrew),anagram,left to right,9860,9753,1.0,2.805,2.807,0.915,0.3768,0.1162,1.0,1.0
+"Zohar, Emor, enciphered",Recanati (Hebrew),anagram,left to right,9860,9753,1.0,3.229,3.22,0.709,0.1434,0.0292,1.0,1.0
+"Zohar, Emor, enciphered",Broad mix (Aramaic and Hebrew),anagram,left to right,9860,9753,1.0,2.842,2.84,0.945,0.4031,0.1315,1.0,1.0
+"Recanati, enciphered",Zohar (Aramaic with Hebrew),anagram,left to right,9108,9010,1.0,3.424,3.465,0.728,0.1677,0.0439,1.0,1.0
+"Recanati, enciphered",Recanati (Hebrew),anagram,left to right,9108,9010,1.0,3.133,3.152,0.754,0.1855,0.0402,1.0,1.0
+"Recanati, enciphered",Broad mix (Aramaic and Hebrew),anagram,left to right,9108,9010,1.0,3.169,3.198,0.891,0.3029,0.0837,1.0,1.0
+"Talmud Gittin, enciphered",Zohar (Aramaic with Hebrew),anagram,left to right,4379,4250,1.0,3.474,3.48,0.645,0.1443,0.0643,1.0,1.0
+"Talmud Gittin, enciphered",Recanati (Hebrew),anagram,left to right,4379,4250,1.0,3.524,3.54,0.554,0.0937,0.0295,1.0,1.0
+"Talmud Gittin, enciphered",Broad mix (Aramaic and Hebrew),anagram,left to right,4379,4250,1.0,3.393,3.396,0.748,0.177,0.0856,1.0,1.0
+"Latin, enciphered",Zohar (Aramaic with Hebrew),anagram,left to right,8670,8644,1.0,3.615,3.617,0.255,0.0062,0.009,,0.265
+"Latin, enciphered",Recanati (Hebrew),anagram,left to right,8670,8644,1.0,3.614,3.62,0.155,0.0028,0.0061,,0.226
+"Latin, enciphered",Broad mix (Aramaic and Hebrew),anagram,left to right,8670,8644,1.0,3.576,3.573,0.319,0.0103,0.0111,,0.768
+"Voynich, all",Zohar (Aramaic with Hebrew),anagram,left to right,16859,16301,0.976,3.549,3.552,0.584,0.0215,0.0195,,0.46
+"Voynich, all",Recanati (Hebrew),anagram,left to right,16859,16301,0.976,3.561,3.56,0.472,0.0101,0.0096,,0.566
+"Voynich, all",Broad mix (Aramaic and Hebrew),anagram,left to right,16859,16301,0.976,3.486,3.48,0.704,0.0291,0.0293,,0.453
+"Voynich, all, EVA characters",Zohar (Aramaic with Hebrew),anagram,left to right,17238,16692,1.0,3.461,3.458,0.486,0.0059,0.0055,,0.405
+"Voynich, all, EVA characters",Recanati (Hebrew),anagram,left to right,17238,16692,1.0,3.473,3.473,0.402,0.005,0.005,,0.193
+"Voynich, all, EVA characters",Broad mix (Aramaic and Hebrew),anagram,left to right,17238,16692,1.0,3.405,3.393,0.61,0.0103,0.0091,,0.494
+"Voynich, all, Takahashi",Zohar (Aramaic with Hebrew),anagram,left to right,17332,15995,0.968,3.516,3.499,0.557,0.0201,0.0179,,0.301
+"Voynich, all, Takahashi",Recanati (Hebrew),anagram,left to right,17332,15995,0.968,3.53,3.522,0.48,0.0103,0.0094,,0.46
+"Voynich, all, Takahashi",Broad mix (Aramaic and Hebrew),anagram,left to right,17332,15995,0.968,3.446,3.435,0.704,0.0286,0.0276,,0.562
+"Voynich, Currier A",Zohar (Aramaic with Hebrew),anagram,left to right,5433,5072,0.968,3.721,3.71,0.524,0.0343,0.0284,,0.37
+"Voynich, Currier A",Recanati (Hebrew),anagram,left to right,5433,5072,0.968,3.725,3.71,0.492,0.0132,0.0115,,0.441
+"Voynich, Currier A",Broad mix (Aramaic and Hebrew),anagram,left to right,5433,5072,0.968,3.64,3.635,0.672,0.0406,0.0419,,0.314
+"Voynich, Currier B",Zohar (Aramaic with Hebrew),anagram,left to right,10911,11282,0.983,3.435,3.452,0.571,0.0215,0.0181,,0.595
+"Voynich, Currier B",Recanati (Hebrew),anagram,left to right,10911,11282,0.983,3.473,3.496,0.507,0.0066,0.0054,,0.291
+"Voynich, Currier B",Broad mix (Aramaic and Hebrew),anagram,left to right,10911,11282,0.983,3.387,3.404,0.712,0.0321,0.03,,0.336
+"Voynich, signs shuffled",Zohar (Aramaic with Hebrew),anagram,left to right,16874,16279,0.975,3.696,3.72,0.471,0.0132,0.0121,,0.871
+"Voynich, signs shuffled",Recanati (Hebrew),anagram,left to right,16874,16279,0.975,3.732,3.754,0.377,0.0064,0.0049,,0.64
+"Voynich, signs shuffled",Broad mix (Aramaic and Hebrew),anagram,left to right,16874,16279,0.975,3.632,3.654,0.59,0.0196,0.0186,,0.824
+No-message generator,Zohar (Aramaic with Hebrew),anagram,left to right,17994,17939,0.959,3.545,3.55,0.437,0.0241,0.0259,,0.659
+No-message generator,Recanati (Hebrew),anagram,left to right,17994,17939,0.959,3.575,3.575,0.368,0.0122,0.0118,,0.39
+No-message generator,Broad mix (Aramaic and Hebrew),anagram,left to right,17994,17939,0.959,3.496,3.503,0.508,0.0325,0.034,,0.606

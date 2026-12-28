@@ -1,0 +1,15 @@
+text,words,signs,h1,h2,pair_bits,word_bits,bag_bits
+"Zohar, Emor",10000,22,3.96,3.5,7.47,10.21,10.03
+Recanati,10000,22,4.01,3.67,7.68,10.83,10.58
+"Talmud, Gittin 67b-77b",8629,22,3.95,3.51,7.45,10.03,9.83
+"Onkelos, Genesis",10000,22,3.93,3.5,7.43,10.09,9.91
+"Genesis, Hebrew",10000,22,3.92,3.46,7.38,9.91,9.62
+"Kuzari, part 3",10000,22,3.99,3.63,7.61,10.99,10.73
+Latin (Alberti),10000,22,3.98,3.3,7.28,10.28,10.24
+"Voynich, all, EVA characters",10000,25,3.84,2.13,5.97,9.61,9.25
+"Voynich, all, benches and i-strokes joined",10000,42,3.8,2.42,6.22,9.61,9.36
+"Voynich, Currier A, EVA characters",10000,24,3.83,2.11,5.95,9.59,9.25
+"Voynich, Currier A, benches and i-strokes joined",10000,40,3.8,2.4,6.2,9.59,9.38
+"Voynich, Currier B, EVA characters",10000,22,3.84,1.92,5.75,9.02,8.84
+"Voynich, Currier B, benches and i-strokes joined",10000,37,3.76,2.07,5.83,9.02,8.87
+"Latin under the Naibbe cipher, joined",10000,31,3.83,2.29,6.12,9.83,9.7
